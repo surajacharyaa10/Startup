@@ -139,6 +139,7 @@ export default function Footer() {
           <p className="text-gray-400 text-sm">
             © {new Date().getFullYear()} Eagle Infotech. All rights reserved.
           </p>
+  
         </div>
       </div>
     </footer>
