@@ -6,16 +6,14 @@ import API_URL from "@/app/api/url";
 import MarkdownRenderer from "../components/MarkdownRenderer";
 import { Blog } from "../components/BlogCard";
 import { mockBlogs } from "../data/mockBlogs";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { FiArrowLeft, FiClock, FiCalendar } from "react-icons/fi";
 
 const formatContent = (content: string) => {
   if (!content) return "";
-
-  // If content already has markdown code blocks or headings, return as is
   if (content.includes("```") || content.includes("## ")) return content;
 
   let formatted = content;
-
-  // Format Headings
   const headings = [
     "Introduction:",
     "What Are React Server Components?",
@@ -24,16 +22,16 @@ const formatContent = (content: string) => {
     "What Are Server Actions?",
     "Benefits of Server Actions",
     "Example: Using Server Actions",
-    "Conclusion:"
+    "Conclusion:",
   ];
 
-  headings.forEach(heading => {
-    // Replace heading with markdown heading, handling potential newlines before it
-    formatted = formatted.replace(new RegExp(`(\\r\\n|\\n|^)${heading.replace("?", "\\?")}`, "g"), `\n\n## ${heading}`);
+  headings.forEach((heading) => {
+    formatted = formatted.replace(
+      new RegExp(`(\\r\\n|\\n|^)${heading.replace("?", "\\?")}`, "g"),
+      `\n\n## ${heading}`
+    );
   });
 
-  // Format Code Blocks
-  // Look for code starting with // app/ and ending before the next section or double newline
   formatted = formatted.replace(
     /(\/\/ app\/[\s\S]*?)(?=\s*(?:In this example|What Are|Benefits|Example|Conclusion|\/\/ app\/|$))/g,
     "\n```javascript\n$1\n```\n"
@@ -42,9 +40,6 @@ const formatContent = (content: string) => {
   return formatted;
 };
 
-import { motion, useScroll, useSpring } from "framer-motion";
-import { FiArrowLeft, FiClock, FiCalendar, FiUser, FiShare2, FiBookmark } from "react-icons/fi";
-
 export default function BlogDetails() {
   const { slug } = useParams();
   const [blog, setBlog] = useState<Blog | null>(null);
@@ -52,9 +47,9 @@ export default function BlogDetails() {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   useEffect(() => {
@@ -62,7 +57,6 @@ export default function BlogDetails() {
       try {
         const res = await fetch(`${API_URL}/blogs/${slug}`);
         if (!res.ok) throw new Error(`Failed to fetch blog: ${res.status}`);
-
         const text = await res.text();
         const result = JSON.parse(text);
         setBlog(result?.data ?? result);
@@ -83,79 +77,90 @@ export default function BlogDetails() {
     fetchBlog();
   }, [slug]);
 
-  if (error)
+  if (error) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-400 mb-4">Error</h2>
-          <p className="text-zinc-400 mb-6">{error}</p>
-          <Link
-            href="/blogs"
-            className="px-6 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-full text-white transition"
-          >
+      <div className="min-h-screen bg-[#181824] flex items-center justify-center px-6">
+        <div className="text-center rounded-[20px] bg-[#26253b] p-10 max-w-md w-full">
+          <h2 className="font-display text-2xl font-semibold text-white mb-3">
+            Unable to load article
+          </h2>
+          <p className="text-[#8e8da0] mb-6 text-[15px]">{error}</p>
+          <Link href="/blogs" className="btn-coral inline-block">
             Back to Blogs
           </Link>
         </div>
       </div>
     );
+  }
 
-  if (!blog)
-    return <div className="text-white text-center py-40 text-xl">Loading...</div>;
+  if (!blog) {
+    return (
+      <div className="min-h-screen bg-[#181824] pt-40 px-6">
+        <div className="max-w-[900px] mx-auto h-80 rounded-[20px] bg-[#26253b] animate-pulse" />
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-zinc-950 pb-20 relative">
+    <div className="min-h-screen bg-[#181824] pb-20 relative">
       {/* Reading Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 origin-0 z-50"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#ff4a36] origin-left z-50"
         style={{ scaleX }}
       />
 
       {/* Hero Section */}
-      <div className="relative h-[60vh] min-h-[400px] w-full overflow-hidden">
+      <div className="relative h-[56vh] min-h-[380px] w-full overflow-hidden bg-[#000000]">
         <motion.div
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.05 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="absolute inset-0"
         >
           <img
             src={blog.image}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-55"
             alt={blog.title}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#181824] via-[#181824]/60 to-transparent" />
         </motion.div>
 
-        <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 max-w-5xl mx-auto z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12 max-w-[960px] mx-auto z-10">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-2 text-zinc-300 hover:text-white mb-6 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-black/50"
+              className="inline-flex items-center gap-2 text-white hover:text-[#c4c4c8] mb-6 bg-[#26253b]/90 px-4 py-2 rounded-[100px] text-[13px] font-medium transition-colors"
             >
-              <FiArrowLeft /> Back to Blogs
+              <FiArrowLeft className="w-3.5 h-3.5" /> Back to Blogs
             </Link>
 
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="font-display text-[36px] md:text-[56px] font-semibold text-white mb-6 leading-[1.02] tracking-[-0.02em]">
               {blog.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-6 text-zinc-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold">
+            <div className="flex flex-wrap items-center gap-5 text-[#c4c4c8] text-[14px]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-[#26253b] flex items-center justify-center text-white text-[12px] font-medium">
                   {blog.author ? blog.author[0] : "A"}
                 </div>
-                <span className="font-medium text-white">{blog.author || "Admin"}</span>
+                <span className="font-medium text-white">
+                  {blog.author || "Admin"}
+                </span>
               </div>
-              <div className="flex items-center gap-2">
-                <FiCalendar className="text-blue-400" />
-                <span>{blog.createdAt ? new Date(blog.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : new Date().toLocaleDateString()}</span>
+              <div className="flex items-center gap-2 text-[#8e8da0]">
+                <FiCalendar className="text-[#ff4a36]" />
+                <span>
+                  {blog.createdAt
+                    ? new Date(blog.createdAt).toLocaleDateString(undefined, {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })
+                    : new Date().toLocaleDateString()}
+                </span>
               </div>
-              <div className="flex items-center gap-2">
-                <FiClock className="text-pink-400" />
+              <div className="flex items-center gap-2 text-[#8e8da0]">
+                <FiClock className="text-[#ff4a36]" />
                 <span>{blog.readTime || "5 min read"}</span>
               </div>
             </div>
@@ -164,24 +169,25 @@ export default function BlogDetails() {
       </div>
 
       {/* Content Section */}
-      <div className="max-w-4xl mx-auto px-6 -mt-10 relative z-20">
+      <div className="max-w-[900px] mx-auto px-6 -mt-4 relative z-20">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="bg-zinc-900/50 backdrop-blur-sm border border-white/5 rounded-3xl p-8 md:p-12 shadow-2xl"
+          transition={{ delay: 0.2 }}
+          className="bg-[#26253b] rounded-[20px] p-8 md:p-12"
         >
-          {/* Action Bar */}
-          <div className="flex justify-between items-center mb-10 border-b border-white/5 pb-6">
-            <div className="flex gap-3">
-              {blog.tags?.map(tag => (
-                <span key={tag} className="px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full text-xs font-medium border border-blue-500/20">
+          {blog.tags && blog.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-8 border-b border-[#181824] pb-6">
+              {blog.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 bg-[#181824] text-[#8e8da0] rounded-[100px] text-[12px] font-medium"
+                >
                   {tag}
                 </span>
               ))}
             </div>
-
-          </div>
+          )}
 
           <MarkdownRenderer content={formatContent(blog.content)} />
         </motion.div>

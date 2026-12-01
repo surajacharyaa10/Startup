@@ -1,6 +1,5 @@
 "use client";
 import { motion } from "framer-motion";
-import { FiTrendingUp, FiUsers, FiDollarSign } from "react-icons/fi";
 
 export default function CaseStudies() {
   const caseStudies = [
@@ -34,52 +33,62 @@ export default function CaseStudies() {
   ];
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center max-w-[780px] mx-auto mb-16"
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
-            Case Studies
+          <span className="pill-tag inline-block mb-5">Impact</span>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Case <span className="text-[#ff4a36]">Studies</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">
-            Real results from real clients. See how we've helped businesses
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45]">
+            Real results from real clients. See how we&apos;ve helped businesses
             transform and grow.
           </p>
         </motion.div>
 
-        <div className="space-y-12">
+        <div className="space-y-8">
           {caseStudies.map((study, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden"
+              className="bg-[#26253b] rounded-[20px] overflow-hidden"
             >
-              <div className="grid md:grid-cols-2 gap-8">
-                <img
-                  src={study.image}
-                  alt={study.title}
-                  className="w-full h-64 md:h-full object-cover"
-                />
-                <div className="p-8">
-                  <span className="px-3 py-1 bg-blue-600/20 text-blue-400 text-sm rounded-full">
-                    {study.industry}
-                  </span>
-                  <h2 className="text-3xl font-bold text-white mt-4 mb-2">
-                    {study.title}
-                  </h2>
-                  <p className="text-gray-400 mb-6">{study.description}</p>
-                  <div className="grid grid-cols-3 gap-4">
+              <div className="grid md:grid-cols-2">
+                <div className="bg-[#000000]">
+                  <img
+                    src={study.image}
+                    alt={study.title}
+                    className="w-full h-64 md:h-full object-cover"
+                  />
+                </div>
+                <div className="p-8 md:p-10 flex flex-col justify-between">
+                  <div>
+                    <span className="px-3 py-1 bg-[#181824] text-[#ff4a36] text-[12px] font-medium rounded-[100px]">
+                      {study.industry}
+                    </span>
+                    <h2 className="font-display text-[28px] md:text-[32px] font-semibold text-white mt-4 mb-3 leading-[1.1]">
+                      {study.title}
+                    </h2>
+                    <p className="text-[#8e8da0] text-[15px] leading-[1.5] mb-8">
+                      {study.description}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
                     {study.results.map((result, i) => (
-                      <div key={i} className="text-center">
-                        <div className="text-2xl font-bold text-blue-400">
+                      <div
+                        key={i}
+                        className="bg-[#181824] rounded-[14px] p-4 text-center"
+                      >
+                        <div className="font-display text-[20px] font-semibold text-white">
                           {result.value}
                         </div>
-                        <div className="text-gray-400 text-sm">
+                        <div className="text-[#8e8da0] text-[12px] mt-1">
                           {result.label}
                         </div>
                       </div>

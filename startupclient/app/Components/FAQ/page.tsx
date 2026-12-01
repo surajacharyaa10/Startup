@@ -35,69 +35,70 @@ export default function FAQ() {
   ];
 
   return (
-    <section className="py-32 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      <div className="max-w-4xl mx-auto px-6">
+    <section className="py-20 bg-[#181824]">
+      <div className="max-w-[900px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
+          <span className="pill-tag inline-block mb-4">FAQ</span>
+          <h2 className="font-display text-[40px] md:text-[56px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-gray-400 text-lg">
-            Got questions? We've got answers.
+          <p className="text-[16px] md:text-[18px] text-[#8e8da0] tracking-[-0.01em]">
+            Got questions? We&apos;ve got answers.
           </p>
         </motion.div>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full px-8 py-6 flex items-center justify-between text-left"
+        <div className="space-y-3">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="rounded-[20px] bg-[#26253b] overflow-hidden"
               >
-                <span className="text-lg font-semibold text-white pr-8">
-                  {faq.question}
-                </span>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-shrink-0"
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full px-7 py-5 flex items-center justify-between text-left gap-4"
                 >
-                  {openIndex === index ? (
-                    <FiMinus className="w-6 h-6 text-blue-400" />
-                  ) : (
-                    <FiPlus className="w-6 h-6 text-blue-400" />
-                  )}
-                </motion.div>
-              </button>
+                  <span className="font-display text-[18px] font-semibold text-white tracking-[-0.02em]">
+                    {faq.question}
+                  </span>
+                  <span className="w-8 h-8 rounded-[100px] bg-[#181824] flex items-center justify-center shrink-0">
+                    {isOpen ? (
+                      <FiMinus className="w-4 h-4 text-[#ff4a36]" />
+                    ) : (
+                      <FiPlus className="w-4 h-4 text-[#8e8da0]" />
+                    )}
+                  </span>
+                </button>
 
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-8 pb-6 text-gray-400 leading-relaxed">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-7 pb-6 text-[15px] text-[#8e8da0] leading-[1.5] tracking-[-0.01em]">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -13,14 +13,15 @@ export default function Founder() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const getImageUrl = (img: string) => img?.startsWith('/uploads') ? `${API_URL}${img}` : img;
+  const getImageUrl = (img: string) =>
+    img?.startsWith("/uploads") ? `${API_URL}${img}` : img;
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const [founderData, contactData] = await Promise.all([
           founderApi.getFounder(),
-          contactApi.getContact()
+          contactApi.getContact(),
         ]);
         setFounder(founderData);
         setContact(contactData);
@@ -40,74 +41,75 @@ export default function Founder() {
   }, []);
 
   if (loading) {
-    return <p className="text-center text-white py-32">Loading...</p>;
-  }
-
-  if (error) {
-    return <p className="text-center text-red-500 py-32">Error: {error}</p>;
-  }
-
-  if (!founder) {
     return (
-      <p className="text-center text-white py-32">No founder data found.</p>
+      <section className="py-20 bg-[#181824]">
+        <div className="max-w-[960px] mx-auto px-6">
+          <div className="h-64 rounded-[20px] bg-[#26253b] animate-pulse" />
+        </div>
+      </section>
     );
   }
 
-  // Prioritize Founder's specific WhatsApp/Phone, then Contact's
-  const whatsappNumber = founder.whatsapp || contact?.whatsapp || founder.phone || contact?.phone;
-  // Fallback for cleaning number
+  if (error || !founder) {
+    return null;
+  }
+
+  const whatsappNumber =
+    founder.whatsapp || contact?.whatsapp || founder.phone || contact?.phone;
   const cleanNumber = whatsappNumber ? whatsappNumber.replace(/\D/g, "") : "";
 
   return (
-    <section className="py-32 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-20 bg-[#181824]">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center max-w-[720px] mx-auto mb-14"
         >
-          <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
+          <span className="pill-tag inline-block mb-4">Leadership</span>
+          <h2 className="font-display text-[40px] md:text-[56px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
             Meet Our Founder
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="text-[16px] md:text-[18px] text-[#8e8da0] tracking-[-0.01em]">
             The visionary behind Eagle Infotech&apos;s success
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto"
+          className="max-w-[920px] mx-auto"
         >
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-12 hover:bg-white/10 transition-all duration-300">
-            <div className="flex flex-col md:flex-row gap-8 items-center">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-2xl opacity-50"></div>
+          <div className="rounded-[20px] bg-[#26253b] p-8 md:p-12">
+            <div className="flex flex-col md:flex-row gap-8 md:gap-10 items-center">
+              <div className="shrink-0">
                 <img
                   src={getImageUrl(founder.avatar)}
                   alt={founder.name}
-                  className="relative w-48 h-48 rounded-full border-4 border-white/20 object-cover"
+                  className="w-40 h-40 md:w-44 md:h-44 rounded-[20px] object-cover bg-[#181824]"
                 />
               </div>
 
               <div className="flex-1 text-center md:text-left">
-                <h3 className="text-3xl font-bold text-white mb-2">
+                <h3 className="font-display text-[28px] md:text-[32px] font-semibold text-white tracking-[-0.02em] mb-1">
                   {founder.name}
                 </h3>
-                <p className="text-blue-400 text-xl mb-4">{founder.position}</p>
-                <p className="text-gray-300 leading-relaxed mb-4 italic">
+                <p className="text-[14px] font-medium text-[#ff4a36] tracking-[-0.01em] mb-4">
+                  {founder.position}
+                </p>
+                <p className="text-[16px] text-[#c4c4c8] leading-[1.45] mb-3 italic tracking-[-0.01em]">
                   &quot;{founder.quote}&quot;
                 </p>
-                <p className="text-gray-300 leading-relaxed mb-6">
+                <p className="text-[15px] text-[#8e8da0] leading-[1.45] mb-6 tracking-[-0.01em]">
                   {founder.details}
                 </p>
 
-                <div className="flex flex-wrap gap-4 justify-center md:justify-start items-center">
+                <div className="flex flex-wrap gap-3 justify-center md:justify-start items-center">
                   {founder.socials?.map((social) => {
                     const Icon = getSocialIcon(social.platform);
-                    const href = social.platform.toLowerCase().includes('email')
+                    const href = social.platform.toLowerCase().includes("email")
                       ? `mailto:${social.url}`
                       : social.url;
 
@@ -117,24 +119,23 @@ export default function Founder() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-12 h-12 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-500/50 rounded-lg flex items-center justify-center transition-all duration-300"
+                        className="w-10 h-10 bg-[#181824] rounded-[100px] flex items-center justify-center text-[#8e8da0] hover:text-white transition-colors"
                         title={social.platform}
                       >
-                        <Icon className="w-5 h-5 text-gray-400 hover:text-blue-400" />
+                        <Icon className="w-4 h-4" />
                       </a>
                     );
                   })}
 
-                  {/* Schedule a Call Button */}
                   {cleanNumber && (
                     <a
                       href={`https://wa.me/${cleanNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-green-500/30 ml-2"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#ff4a36] hover:opacity-90 text-white rounded-[100px] text-[14px] font-medium tracking-[-0.01em] transition-opacity ml-1"
                     >
-                      <FaWhatsapp className="w-5 h-5" />
-                      Schedule a Call
+                      <FaWhatsapp className="w-4 h-4" />
+                      <span>Schedule a Call</span>
                     </a>
                   )}
                 </div>

@@ -2,24 +2,21 @@
 import { motion } from "framer-motion";
 import { FiLinkedin, FiMail, FiTwitter } from "react-icons/fi";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import API_URL from "@/app/api/url";
 
 export default function OurTeam() {
   const [leadership, setLeadership] = useState<any[]>([]);
   const [departments, setDepartments] = useState<any[]>([]);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await fetch(`${API_URL}/team-department`);
         const result = await res.json();
-
         const data = result?.data ?? result;
-
         if (!data) return;
-
-        // If API returns an array: [ { leadership, departments } ]
         const item = Array.isArray(data) ? data[0] : data;
-
         setLeadership(item.leadership || []);
         setDepartments(item.departments || []);
       } catch (err) {
@@ -31,83 +28,82 @@ export default function OurTeam() {
   }, []);
 
   return (
-    <section className="w-full min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="w-full min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-20"
+          className="text-center max-w-[780px] mx-auto mb-20"
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
-            Meet Our Team
+          <span className="pill-tag inline-block mb-5">People</span>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Meet Our <span className="text-[#ff4a36]">Team</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">
-            The brilliant minds behind the magic. Together, we're building the
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45]">
+            The brilliant minds behind the magic. Together, we&apos;re building the
             future of technology and innovation.
           </p>
         </motion.div>
 
         {/* Leadership Team */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-20"
         >
-          <h2 className="text-4xl font-bold text-white text-center mb-12">
+          <h2 className="font-display text-[34px] md:text-[44px] font-semibold text-white text-center mb-12">
             Leadership Team
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-5">
             {leadership.map((leader, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
+                transition={{ delay: index * 0.08 }}
+                className="bg-[#26253b] rounded-[20px] p-8 transition-transform duration-300 hover:-translate-y-1"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="relative w-40 h-40 mb-6">
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
-
+                  <div className="w-32 h-32 mb-6 rounded-[20px] overflow-hidden bg-[#181824]">
                     <img
                       src={leader.avatar}
                       alt={leader.name}
-                      className="relative w-full h-full rounded-full border-4 border-white/20"
+                      className="w-full h-full object-cover"
                     />
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white mb-2">
+                  <h3 className="font-display text-[22px] font-semibold text-white mb-1">
                     {leader.name}
                   </h3>
-                  <p className="text-blue-400 font-semibold mb-4">
+                  <p className="text-[#ff4a36] text-[13px] font-medium mb-4">
                     {leader.role}
                   </p>
-                  <p className="text-gray-400 mb-6">{leader.bio}</p>
+                  <p className="text-[#8e8da0] text-[14px] leading-[1.45] mb-6">
+                    {leader.bio}
+                  </p>
 
-                  <div className="flex gap-4">
+                  <div className="flex gap-3">
                     <a
                       href={leader.linkedin}
-                      className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-all"
+                      className="w-9 h-9 bg-[#181824] rounded-[100px] flex items-center justify-center text-[#8e8da0] hover:text-white transition-colors"
                     >
-                      <FiLinkedin className="w-5 h-5 text-gray-300 hover:text-blue-400" />
+                      <FiLinkedin className="w-4 h-4" />
                     </a>
-
                     <a
                       href={leader.twitter}
-                      className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-all"
+                      className="w-9 h-9 bg-[#181824] rounded-[100px] flex items-center justify-center text-[#8e8da0] hover:text-white transition-colors"
                     >
-                      <FiTwitter className="w-5 h-5 text-gray-300 hover:text-blue-400" />
+                      <FiTwitter className="w-4 h-4" />
                     </a>
-
                     <a
                       href={leader.email}
-                      className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-all"
+                      className="w-9 h-9 bg-[#181824] rounded-[100px] flex items-center justify-center text-[#8e8da0] hover:text-white transition-colors"
                     >
-                      <FiMail className="w-5 h-5 text-gray-300 hover:text-white" />
+                      <FiMail className="w-4 h-4" />
                     </a>
                   </div>
                 </div>
@@ -118,43 +114,37 @@ export default function OurTeam() {
 
         {/* Departments */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-20"
         >
-          <h2 className="text-4xl font-bold text-white text-center mb-12">
+          <h2 className="font-display text-[34px] md:text-[44px] font-semibold text-white text-center mb-12">
             Our Departments
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-5">
             {departments.map((dept, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
+                transition={{ delay: index * 0.08 }}
+                className="bg-[#26253b] rounded-[20px] p-8 text-center"
               >
-                <div className="text-center">
-                  <div
-                    className={`w-20 h-20 mx-auto mb-6 bg-gradient-to-r ${dept.color} rounded-2xl flex items-center justify-center text-4xl group-hover:scale-110 transition-transform`}
-                  >
-                    {dept.icon}
-                  </div>
-
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {dept.name}
-                  </h3>
-
-                  <p className="text-gray-400">
-                    <span className="text-3xl font-bold text-blue-400">
-                      {dept.members}
-                    </span>{" "}
-                    Members
-                  </p>
+                <div className="w-14 h-14 mx-auto mb-5 bg-[#181824] rounded-[14px] flex items-center justify-center text-2xl">
+                  {dept.icon}
                 </div>
+                <h3 className="font-display text-[22px] font-semibold text-white mb-2">
+                  {dept.name}
+                </h3>
+                <p className="text-[#8e8da0] text-[14px]">
+                  <span className="font-accent-numeral text-[40px] text-white mr-1.5">
+                    {dept.members}
+                  </span>
+                  Members
+                </p>
               </motion.div>
             ))}
           </div>
@@ -162,21 +152,20 @@ export default function OurTeam() {
 
         {/* Culture Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm border border-white/10 rounded-3xl p-12"
+          className="bg-[#26253b] rounded-[20px] p-10 md:p-14"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-6">
+          <h2 className="font-display text-[32px] md:text-[42px] font-semibold text-white text-center mb-4">
             Our Culture
           </h2>
-
-          <p className="text-gray-300 text-lg text-center mb-8 max-w-3xl mx-auto">
+          <p className="text-[#8e8da0] text-[16px] text-center mb-10 max-w-2xl mx-auto">
             We believe in fostering a collaborative, inclusive, and innovative
             environment where every team member can thrive and make an impact.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-4">
             {[
               {
                 title: "Work-Life Balance",
@@ -193,20 +182,20 @@ export default function OurTeam() {
             ].map((value, index) => (
               <div
                 key={index}
-                className="bg-white/5 rounded-xl p-6 text-center"
+                className="bg-[#181824] rounded-[20px] p-6 text-center"
               >
-                <h4 className="text-xl font-semibold text-white mb-2">
+                <h4 className="font-display text-[18px] font-semibold text-white mb-2">
                   {value.title}
                 </h4>
-                <p className="text-gray-400">{value.desc}</p>
+                <p className="text-[#8e8da0] text-[14px]">{value.desc}</p>
               </div>
             ))}
           </div>
 
           <div className="text-center mt-10">
-            <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-full font-semibold text-white transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] hover:scale-105">
-              Join Our Team
-            </button>
+            <Link href="/careers">
+              <button className="btn-coral">Join Our Team</button>
+            </Link>
           </div>
         </motion.div>
       </div>

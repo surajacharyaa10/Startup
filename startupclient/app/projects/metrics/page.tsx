@@ -117,29 +117,19 @@ export default function ProjectMetrics() {
     { category: "DevOps", products: 3, users: "2K", revenue: "$280K" },
   ];
 
-  const getCategoryColor = (category: string) => {
-    switch (category) {
-      case "Graduated":
-        return "bg-green-600/20 text-green-400";
-      case "Incubating":
-        return "bg-yellow-600/20 text-yellow-400";
-      default:
-        return "bg-blue-600/20 text-blue-400";
-    }
-  };
-
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center max-w-[780px] mx-auto mb-12"
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
-            Project Metrics
+          <span className="pill-tag inline-block mb-5">Telemetry</span>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Project <span className="text-[#ff4a36]">Metrics</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45]">
             Comprehensive analytics and performance metrics across all our
             products
           </p>
@@ -147,19 +137,20 @@ export default function ProjectMetrics() {
 
         {/* Period Filter */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.1 }}
           className="flex flex-wrap justify-center gap-3 mb-12"
         >
           {periods.map((period) => (
             <button
               key={period}
+              type="button"
               onClick={() => setSelectedPeriod(period)}
-              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
+              className={`px-5 py-2.5 rounded-[100px] text-[14px] font-medium transition-colors ${
                 selectedPeriod === period
-                  ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(59,130,246,0.5)]"
-                  : "bg-white/5 text-gray-400 hover:bg-white/10 border border-white/10"
+                  ? "bg-[#ff4a36] text-white"
+                  : "bg-[#26253b] text-[#8e8da0] hover:text-white"
               }`}
             >
               {period}
@@ -169,103 +160,94 @@ export default function ProjectMetrics() {
 
         {/* Overall Metrics */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
+          transition={{ delay: 0.15 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
         >
           {overallMetrics.map((metric, index) => (
-            <div
-              key={index}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-all duration-300"
-            >
+            <div key={index} className="bg-[#26253b] rounded-[20px] p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400">
+                <div className="w-10 h-10 bg-[#181824] rounded-[12px] flex items-center justify-center text-white">
                   {metric.icon}
                 </div>
-                <span className="px-2 py-1 bg-green-600/20 text-green-400 text-xs font-semibold rounded-full">
+                <span className="px-2.5 py-0.5 bg-[#181824] text-[#ff4a36] text-[12px] font-medium rounded-[100px]">
                   {metric.change}
                 </span>
               </div>
-              <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text mb-2">
+              <div className="font-accent-numeral text-[48px] text-white mb-1">
                 {metric.value}
               </div>
-              <div className="text-gray-400 text-sm">{metric.label}</div>
+              <div className="text-[#8e8da0] text-[13px]">{metric.label}</div>
             </div>
           ))}
         </motion.div>
 
         {/* Product Performance Table */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-white mb-8">
+          <h2 className="font-display text-[30px] font-semibold text-white mb-6">
             Product Performance
           </h2>
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden">
+          <div className="bg-[#26253b] rounded-[20px] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-white/5">
+                <thead className="bg-[#000000]/40">
                   <tr>
-                    <th className="px-6 py-4 text-left text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-left text-[#8e8da0] font-medium text-[13px]">
                       Product
                     </th>
-                    <th className="px-6 py-4 text-left text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-left text-[#8e8da0] font-medium text-[13px]">
                       Category
                     </th>
-                    <th className="px-6 py-4 text-right text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-right text-[#8e8da0] font-medium text-[13px]">
                       Users
                     </th>
-                    <th className="px-6 py-4 text-right text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-right text-[#8e8da0] font-medium text-[13px]">
                       Revenue
                     </th>
-                    <th className="px-6 py-4 text-right text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-right text-[#8e8da0] font-medium text-[13px]">
                       Growth
                     </th>
-                    <th className="px-6 py-4 text-right text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-right text-[#8e8da0] font-medium text-[13px]">
                       Satisfaction
                     </th>
-                    <th className="px-6 py-4 text-right text-gray-400 font-semibold text-sm">
+                    <th className="px-6 py-4 text-right text-[#8e8da0] font-medium text-[13px]">
                       Uptime
                     </th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-[#181824]">
                   {productPerformance.map((product, index) => (
                     <tr
                       key={index}
-                      className="border-t border-white/10 hover:bg-white/5 transition-colors"
+                      className="hover:bg-[#181824]/40 transition-colors"
                     >
-                      <td className="px-6 py-4 text-white font-semibold">
+                      <td className="px-6 py-4 text-white font-medium text-[15px]">
                         {product.name}
                       </td>
                       <td className="px-6 py-4">
-                        <span
-                          className={`px-3 py-1 ${getCategoryColor(
-                            product.category
-                          )} text-xs rounded-full`}
-                        >
+                        <span className="px-3 py-1 bg-[#181824] text-[#8e8da0] text-[12px] rounded-[100px]">
                           {product.category}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right text-gray-300">
+                      <td className="px-6 py-4 text-right text-[#c4c4c8] text-[14px]">
                         {product.users}
                       </td>
-                      <td className="px-6 py-4 text-right text-gray-300">
+                      <td className="px-6 py-4 text-right text-[#c4c4c8] text-[14px]">
                         {product.revenue}
                       </td>
-                      <td className="px-6 py-4 text-right">
-                        <span className="text-green-400 font-semibold">
-                          {product.growth}
-                        </span>
+                      <td className="px-6 py-4 text-right text-[#ff4a36] font-medium text-[14px]">
+                        {product.growth}
                       </td>
-                      <td className="px-6 py-4 text-right text-gray-300">
+                      <td className="px-6 py-4 text-right text-[#c4c4c8] text-[14px]">
                         {product.satisfaction}
                       </td>
-                      <td className="px-6 py-4 text-right text-gray-300">
+                      <td className="px-6 py-4 text-right text-[#c4c4c8] text-[14px]">
                         {product.uptime}
                       </td>
                     </tr>
@@ -278,42 +260,39 @@ export default function ProjectMetrics() {
 
         {/* Regional Distribution */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-white mb-8">
+          <h2 className="font-display text-[30px] font-semibold text-white mb-6">
             Regional Distribution
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {regionalData.map((region, index) => (
-              <div
-                key={index}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300"
-              >
+              <div key={index} className="bg-[#26253b] rounded-[20px] p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <FiGlobe className="w-6 h-6 text-blue-400" />
-                  <h3 className="text-xl font-bold text-white">
+                  <FiGlobe className="w-5 h-5 text-[#ff4a36]" />
+                  <h3 className="font-display text-[20px] font-semibold text-white">
                     {region.region}
                   </h3>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-2.5 text-[14px]">
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-400 text-sm">Users</span>
-                    <span className="text-white font-semibold">
+                    <span className="text-[#8e8da0]">Users</span>
+                    <span className="text-white font-medium">
                       {region.users}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-400 text-sm">Revenue</span>
-                    <span className="text-white font-semibold">
+                    <span className="text-[#8e8da0]">Revenue</span>
+                    <span className="text-white font-medium">
                       {region.revenue}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-400 text-sm">Growth</span>
-                    <span className="text-green-400 font-semibold">
+                    <span className="text-[#8e8da0]">Growth</span>
+                    <span className="text-[#ff4a36] font-medium">
                       {region.growth}
                     </span>
                   </div>
@@ -325,39 +304,39 @@ export default function ProjectMetrics() {
 
         {/* Category Breakdown */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-white mb-8">
+          <h2 className="font-display text-[30px] font-semibold text-white mb-6">
             Category Breakdown
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
             {categoryMetrics.map((category, index) => (
               <div
                 key={index}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300"
+                className="bg-[#26253b] rounded-[20px] p-6 text-center"
               >
-                <h3 className="text-lg font-bold text-white mb-4">
+                <h3 className="font-display text-[18px] font-semibold text-white mb-4">
                   {category.category}
                 </h3>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <div>
-                    <div className="text-3xl font-bold text-blue-400">
+                    <div className="font-accent-numeral text-[42px] text-white">
                       {category.products}
                     </div>
-                    <div className="text-gray-400 text-xs">Products</div>
+                    <div className="text-[#8e8da0] text-[12px]">Products</div>
                   </div>
-                  <div className="pt-2 border-t border-white/10">
-                    <div className="text-sm text-gray-400">Users</div>
-                    <div className="text-white font-semibold">
+                  <div className="pt-3 border-t border-[#181824]">
+                    <div className="text-[12px] text-[#696f81]">Users</div>
+                    <div className="text-white text-[14px] font-medium">
                       {category.users}
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-400">Revenue</div>
-                    <div className="text-white font-semibold">
+                    <div className="text-[12px] text-[#696f81]">Revenue</div>
+                    <div className="text-white text-[14px] font-medium">
                       {category.revenue}
                     </div>
                   </div>
@@ -369,40 +348,40 @@ export default function ProjectMetrics() {
 
         {/* Key Insights */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm border border-white/10 rounded-3xl p-12"
+          className="bg-[#26253b] rounded-[20px] p-10 md:p-12"
         >
-          <h2 className="text-3xl font-bold text-white text-center mb-8">
+          <h2 className="font-display text-[30px] font-semibold text-white text-center mb-10">
             Key Insights
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                icon: <FiTrendingUp className="w-8 h-8" />,
+                icon: <FiTrendingUp className="w-6 h-6" />,
                 title: "Strong Growth",
                 description: "25% YoY revenue growth across all products",
               },
               {
-                icon: <FiActivity className="w-8 h-8" />,
+                icon: <FiActivity className="w-6 h-6" />,
                 title: "High Engagement",
                 description: "98% average customer satisfaction rate",
               },
               {
-                icon: <FiZap className="w-8 h-8" />,
+                icon: <FiZap className="w-6 h-6" />,
                 title: "Reliable Performance",
                 description: "99.9% average uptime across all services",
               },
             ].map((insight, index) => (
               <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center text-blue-400 mx-auto mb-4">
+                <div className="w-12 h-12 bg-[#181824] rounded-[14px] flex items-center justify-center text-[#ff4a36] mx-auto mb-4">
                   {insight.icon}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">
+                <h3 className="font-display text-[20px] font-semibold text-white mb-2">
                   {insight.title}
                 </h3>
-                <p className="text-gray-400">{insight.description}</p>
+                <p className="text-[#8e8da0] text-[14px]">{insight.description}</p>
               </div>
             ))}
           </div>

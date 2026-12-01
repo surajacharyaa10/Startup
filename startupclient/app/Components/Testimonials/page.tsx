@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 import { FiStar } from "react-icons/fi";
-import { FaQuoteLeft } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { testimonialsApi, Testimonial } from "@/app/api/testimonials";
 import API_URL from "@/app/api/url";
@@ -10,15 +9,12 @@ export default function Testimonials() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Fallback data if API fails
-
   useEffect(() => {
     const fetchTestimonials = async () => {
       try {
         const data = await testimonialsApi.getTestimonials();
         if (data && data.length > 0) {
           setTestimonials(data);
-        } else {
         }
       } catch (err) {
         console.error("Error fetching testimonials:", err);
@@ -35,75 +31,78 @@ export default function Testimonials() {
     img?.startsWith("/uploads") ? `${API_URL}${img}` : img;
 
   return (
-    <section className="py-32 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px]" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+    <section className="py-20 bg-[#181824]">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center max-w-[740px] mx-auto mb-14"
         >
-          <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
+          <span className="pill-tag inline-block mb-4">Testimonials</span>
+          <h2 className="font-display text-[40px] md:text-[56px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
             Client Success Stories
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Don't just take our word for it. Here's what our clients say about
+          <p className="text-[16px] md:text-[18px] text-[#8e8da0] tracking-[-0.01em]">
+            Don&apos;t just take our word for it. Here&apos;s what our clients say about
             working with us.
           </p>
         </motion.div>
 
-        <div className="relative">
-          {loading ? (
-            <div className="text-center text-gray-400">
-              Loading testimonials...
-            </div>
-          ) : (
-            <div className="flex flex-col lg:flex-row gap-8 items-center">
-              {displayTestimonials.slice(0, 3).map((testimonial, index) => (
-                <motion.div
-                  key={testimonial._id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.2 }}
-                  className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-300 group flex-1"
-                >
-                  <FaQuoteLeft className="text-5xl text-blue-400 mb-6 opacity-50" />
-
-                  <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                    "{testimonial.content}"
-                  </p>
-
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={testimonial.image}
-                      alt={testimonial.name}
-                      className="w-16 h-16 rounded-full border-2 border-blue-500/50"
-                    />
-                    <div>
-                      <h4 className="text-white font-semibold text-lg">
-                        {testimonial.name}
-                      </h4>
-                      <p className="text-gray-400 text-sm">
-                        {testimonial.role}
-                      </p>
-                      <div className="flex gap-1 mt-2">
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <FiStar
-                            key={i}
-                            className="w-4 h-4 fill-yellow-400 text-yellow-400"
-                          />
-                        ))}
-                      </div>
-                    </div>
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-56 rounded-[20px] bg-[#26253b] animate-pulse"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {displayTestimonials.slice(0, 3).map((testimonial, index) => (
+              <motion.div
+                key={testimonial._id || index}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="rounded-[20px] bg-[#26253b] p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex gap-1 mb-5">
+                    {[...Array(testimonial.rating || 5)].map((_, i) => (
+                      <FiStar
+                        key={i}
+                        className="w-3.5 h-3.5 fill-[#ff4a36] text-[#ff4a36]"
+                      />
+                    ))}
                   </div>
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </div>
+
+                  <p className="text-[16px] text-[#c4c4c8] leading-[1.45] tracking-[-0.01em] mb-6">
+                    &quot;{testimonial.content}&quot;
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 pt-4 border-t border-[#181824]">
+                  <img
+                    src={getImageUrl(testimonial.image)}
+                    alt={testimonial.name}
+                    className="w-10 h-10 rounded-full object-cover bg-[#181824]"
+                  />
+                  <div>
+                    <h4 className="text-[14px] font-medium text-white tracking-[-0.01em]">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-[12px] text-[#8e8da0] tracking-[-0.01em]">
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

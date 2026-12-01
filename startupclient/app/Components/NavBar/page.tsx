@@ -34,37 +34,44 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const dropdownVariants = {
-    hidden: { opacity: 0, y: 15, scale: 0.95 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    hidden: { opacity: 0, y: 10, scale: 0.98 },
+    visible: {
+      opacity: 1,
+      y: 0,
       scale: 1,
-      transition: { type: "spring", stiffness: 300, damping: 20 } as const
+      transition: { type: "spring", stiffness: 320, damping: 24 } as const,
     },
-    exit: { 
-      opacity: 0, 
-      y: 10, 
-      scale: 0.95,
-      transition: { duration: 0.2 }
-    }
+    exit: {
+      opacity: 0,
+      y: 8,
+      scale: 0.98,
+      transition: { duration: 0.16 },
+    },
   };
 
   const getParentHref = (key: string) => {
     switch (key) {
-      case "services": return "/services";
-      case "about": return "/mission-vision";
-      case "projects": return "/projects/graduated";
-      case "events": return "/events/upcoming";
-      case "involved": return "/careers";
-      case "resources": return "/docs";
-      default: return "/";
+      case "services":
+        return "/services";
+      case "about":
+        return "/mission-vision";
+      case "projects":
+        return "/projects/graduated";
+      case "events":
+        return "/events/upcoming";
+      case "involved":
+        return "/careers";
+      case "resources":
+        return "/docs";
+      default:
+        return "/";
     }
   };
 
@@ -101,82 +108,62 @@ const Navbar = () => {
       { name: "Case Studies", desc: "Success stories", icon: <FiTrendingUp />, href: "/case-studies" },
       { name: "Documentation", desc: "Tech guides", icon: <FiArchive />, href: "/docs" },
       { name: "Sponsorship", desc: "Support us", icon: <FiDollarSign />, href: "/sponsor" },
-    ]
+    ],
   };
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-700 px-4 pt-6 ${isScrolled ? "pt-4" : "pt-6"}`}>
-      <div 
-        className={`container mx-auto max-w-7xl transition-all duration-700 rounded-3xl border border-white/40 ${
-          isScrolled 
-            ? "bg-white/30 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] py-2 saturate-[2] backdrop-brightness-110" 
-            : "bg-transparent py-4 border-transparent shadow-none"
+    <nav className={`fixed w-full z-50 transition-all duration-300 px-4 ${isScrolled ? "pt-3" : "pt-5"}`}>
+      <div
+        className={`mx-auto max-w-[1200px] transition-all duration-300 rounded-[100px] ${
+          isScrolled
+            ? "bg-[#26253b]/95 backdrop-blur-xl py-2.5 px-6 shadow-[0_10px_15px_rgba(0,0,0,0.22),inset_0_0.5px_0_rgba(247,247,255,0.16)]"
+            : "bg-transparent py-3 px-4"
         }`}
-        style={{
-          background: isScrolled 
-            ? "linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1))" 
-            : "transparent",
-          boxShadow: isScrolled 
-            ? "inset 0 1px 1px 0 rgba(255, 255, 255, 0.8), 0 20px 40px rgba(0, 0, 0, 0.1)" 
-            : "none"
-        }}
       >
-        <div className="flex items-center justify-between px-10">
+        <div className="flex items-center justify-between gap-4">
           {/* Logo Section */}
-          <Link href="/" className="flex items-center space-x-3 group outline-none">
-            <div className="relative h-20 w-20 flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+          <Link href="/" className="flex items-center gap-3 group outline-none shrink-0">
+            <div className="flex items-center justify-center rounded-[100px] bg-[#f7f7ff] px-4 py-1.5 transition-transform duration-300 group-hover:scale-[1.03] shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
               <Image
-                src="/assets/logo.png"
-                alt="Eagle Logo"
-                width={900}
-                height={900}
-                className="w-full h-full object-contain filter drop-shadow-sm"
+                src="/assets/logo_eagle.png"
+                alt="Eagle Infotech Logo"
+                width={480}
+                height={160}
+                className="h-9 sm:h-11 w-auto object-contain"
                 priority
               />
             </div>
-            <div className="flex flex-col leading-none">
-              <span className={`text-2xl font-black tracking-tight bg-clip-text text-transparent bg-linear-to-r transition-all duration-700 ${
-                isScrolled 
-                  ? "from-slate-900 via-blue-900 to-blue-700" 
-                  : "from-white via-blue-100 to-blue-400"
-              }`}>
-                Eagle Infotech
-              </span>
-              <span className={`text-[10px] uppercase font-black tracking-[0.3em] transition-colors duration-700 mt-1 ${
-                isScrolled ? "text-blue-700" : "text-blue-400"
-              }`}>
-                Digital Evaluation
-              </span>
-            </div>
+            <span className="sr-only">Eagle Infotech</span>
           </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-2">
-            <Link 
-              href="/" 
-              className={`px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-500 hover:-translate-y-0.5 ${
-                isScrolled 
-                  ? "text-slate-800 hover:text-blue-700 hover:bg-slate-900/5 shadow-sm hover:shadow-slate-200" 
-                  : "text-gray-100 hover:text-white hover:bg-white/10"
-              }`}
+          {/* Desktop Center Navigation */}
+          <div className="hidden lg:flex items-center gap-1">
+            <Link
+              href="/"
+              className="px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] text-[#8e8da0] hover:text-white transition-colors"
             >
               Home
             </Link>
 
             {Object.entries(menuItems).map(([key, items]) => (
-              <div 
+              <div
                 key={key}
                 className="relative"
                 onMouseEnter={() => setActiveDropdown(key)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
-                <button className={`flex items-center gap-1.5 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-500 hover:-translate-y-0.5 ${
-                  activeDropdown === key 
-                    ? (isScrolled ? "text-blue-700 bg-blue-500/10 shadow-inner" : "text-blue-400 bg-blue-500/10 shadow-inner") 
-                    : (isScrolled ? "text-slate-800 hover:text-blue-700 hover:bg-slate-900/5" : "text-gray-100 hover:text-white hover:bg-white/10")
-                }`}>
+                <button
+                  type="button"
+                  className={`flex items-center gap-1 px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors ${
+                    activeDropdown === key ? "text-white" : "text-[#8e8da0] hover:text-white"
+                  }`}
+                >
                   <span className="capitalize">{key}</span>
-                  <FiChevronDown className={`transition-transform duration-500 ${activeDropdown === key ? "rotate-180" : ""}`} />
+                  <FiChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      activeDropdown === key ? "rotate-180 text-[#ff4a36]" : ""
+                    }`}
+                  />
                 </button>
 
                 <AnimatePresence>
@@ -186,56 +173,40 @@ const Navbar = () => {
                       initial="hidden"
                       animate="visible"
                       exit="exit"
-                      className="absolute top-full left-1/2 -translate-x-1/2 pt-5 w-85 z-50"
+                      className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[320px] z-50"
                     >
-                      <div className={`rounded-4xl p-5 shadow-2xl backdrop-blur-3xl transition-all duration-700 border overflow-hidden ${
-                        isScrolled 
-                          ? "bg-white/70 border-white/60 saturate-[2]" 
-                          : "bg-slate-950/70 border-white/10 saturate-[1.8]"
-                      }`}
-                      style={{
-                        background: isScrolled 
-                          ? "linear-gradient(165deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4))" 
-                          : "linear-gradient(165deg, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.4))",
-                        boxShadow: "inset 0 1px 1px 0 rgba(255,255,255,0.5), 0 30px 60px -12px rgba(0,0,0,0.3)"
-                      }}>
-                        <div className="grid gap-3">
+                      <div className="rounded-[20px] bg-[#26253b] p-3 shadow-[0_14px_30px_rgba(0,0,0,0.35),inset_0_0.5px_0_rgba(247,247,255,0.12)]">
+                        <div className="grid gap-1">
                           {items.map((item) => (
-                            <Link 
-                              key={item.name} 
+                            <Link
+                              key={item.name}
                               href={item.href}
-                              className={`group flex items-start gap-4 p-4 rounded-2xl transition-all duration-500 border border-transparent ${
-                                isScrolled 
-                                  ? "hover:bg-blue-50/50 hover:border-blue-100/50" 
-                                  : "hover:bg-white/5 hover:border-white/5"
-                              }`}
+                              onClick={() => setActiveDropdown(null)}
+                              className="group relative flex items-center gap-3.5 p-3 rounded-[14px] transition-colors hover:bg-[#181824]/80"
                             >
-                              <div className={`p-3 rounded-2xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 shadow-md ${
-                                isScrolled ? "bg-blue-600 text-white shadow-blue-500/20" : "bg-blue-500/20 text-blue-400 shadow-blue-500/10"
-                              }`}>
+                              <span className="absolute left-0 top-3 bottom-3 w-[2px] rounded-full bg-[#ff4a36] opacity-0 group-hover:opacity-100 transition-opacity" />
+                              <div className="w-9 h-9 rounded-[10px] bg-[#181824] text-[#8e8da0] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                                 {item.icon}
                               </div>
-                              <div className="flex-1">
-                                <div className={`text-[0.95rem] font-black transition-colors ${
-                                  isScrolled 
-                                    ? "text-slate-900 group-hover:text-blue-700" 
-                                    : "text-white group-hover:text-blue-400"
-                                }`}>
+                              <div className="flex-1 min-w-0">
+                                <div className="text-[14px] font-medium text-white tracking-[-0.01em] truncate">
                                   {item.name}
                                 </div>
-                                <div className={`text-xs font-semibold leading-relaxed transition-colors mt-0.5 ${
-                                  isScrolled ? "text-slate-500" : "text-gray-400"
-                                }`}>
+                                <div className="text-[12px] text-[#696f81] group-hover:text-[#8e8da0] tracking-[-0.01em] truncate transition-colors">
                                   {item.desc}
                                 </div>
                               </div>
                             </Link>
                           ))}
                         </div>
-                        <div className={`mt-5 pt-5 border-t ${isScrolled ? "border-slate-100" : "border-white/5"}`}>
-                          <Link href={getParentHref(key)} className="flex items-center justify-between px-5 py-2.5 rounded-xl bg-blue-600/5 text-xs font-black text-blue-700 hover:bg-blue-600 hover:text-white transition-all duration-500 group">
-                            Explore {key}
-                            <FiArrowRight className="group-hover:translate-x-1.5 transition-transform duration-500" />
+                        <div className="mt-2 pt-2 border-t border-[#181824]">
+                          <Link
+                            href={getParentHref(key)}
+                            onClick={() => setActiveDropdown(null)}
+                            className="flex items-center justify-between px-3 py-2 rounded-[12px] text-[13px] font-medium text-[#8e8da0] hover:text-white hover:bg-[#181824]/60 transition-colors group"
+                          >
+                            <span className="capitalize">Explore {key}</span>
+                            <FiArrowRight className="w-4 h-4 text-[#ff4a36] group-hover:translate-x-1 transition-transform" />
                           </Link>
                         </div>
                       </div>
@@ -245,42 +216,40 @@ const Navbar = () => {
               </div>
             ))}
 
-            <Link 
-              href="/blogs" 
-              className={`px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-500 hover:-translate-y-0.5 ${
-                isScrolled 
-                  ? "text-slate-800 hover:text-blue-700 hover:bg-slate-900/5 shadow-sm hover:shadow-slate-200" 
-                  : "text-gray-100 hover:text-white hover:bg-white/10"
-              }`}
+            <Link
+              href="/blogs"
+              className="px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] text-[#8e8da0] hover:text-white transition-colors"
             >
               Blog
             </Link>
           </div>
 
-          {/* CTA & Mobile Toggle */}
-          <div className="flex items-center gap-6">
-            <Link href="/book-meeting" className="hidden sm:block outline-none">
-              <motion.button
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className={`px-8 py-3.5 rounded-2xl font-black text-sm transition-all relative overflow-hidden group shadow-2xl ${
-                  isScrolled 
-                    ? "bg-blue-600 text-white hover:bg-blue-700 shadow-blue-500/30" 
-                    : "bg-blue-600 text-white shadow-blue-600/40"
-                }`}
+          {/* Right Auth / Actions */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/contact"
+              className="hidden md:inline-flex px-4 py-2 text-[14px] font-medium tracking-[-0.01em] text-white hover:text-[#c4c4c8] transition-colors"
+            >
+              Contact
+            </Link>
+
+            <Link href="/book-meeting" className="hidden sm:inline-flex outline-none">
+              <motion.span
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center justify-center rounded-[100px] bg-[#ff4a36] px-5 py-2.5 text-[14px] font-medium tracking-[-0.01em] text-white transition-opacity hover:opacity-90"
               >
-                <span className="relative z-10">Book Meeting</span>
-                <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-              </motion.button>
+                Book Meeting
+              </motion.span>
             </Link>
 
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className={`lg:hidden p-3 rounded-2xl transition-all duration-500 ${
-                isScrolled ? "text-slate-900 hover:bg-slate-900/10" : "text-white hover:bg-white/10 outline-none"
-              }`}
+              aria-label="Toggle Menu"
+              className="lg:hidden p-2.5 rounded-[100px] bg-[#26253b] text-white hover:text-[#c4c4c8] transition-colors"
             >
-              {isOpen ? <FiX className="w-7 h-7" /> : <FiMenu className="w-7 h-7" />}
+              {isOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -290,80 +259,72 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className={`lg:hidden mt-4 overflow-hidden rounded-4xl border p-2 shadow-2xl backdrop-blur-3xl transition-all duration-500 ${
-              isScrolled 
-                ? "bg-white/80 border-white/60 saturate-[2]" 
-                : "bg-slate-950/80 border-white/10 saturate-[1.8]"
-            }`}
-            style={{
-              background: isScrolled 
-                ? "linear-gradient(165deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5))" 
-                : "linear-gradient(165deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.6))",
-              boxShadow: "inset 0 1px 1px 0 rgba(255,255,255,0.4), 0 30px 60px rgba(0,0,0,0.3)"
-            }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26 }}
+            className="lg:hidden mx-auto max-w-[1200px] mt-3 rounded-[20px] bg-[#26253b] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
           >
-            <div className="p-6 space-y-8 max-h-[80vh] overflow-y-auto custom-scrollbar">
+            <div className="space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar pr-1">
+              <Link
+                href="/"
+                onClick={() => setIsOpen(false)}
+                className="block px-3 py-2 text-[15px] font-medium text-white rounded-[12px] hover:bg-[#181824]/60"
+              >
+                Home
+              </Link>
+
               {Object.entries(menuItems).map(([key, items]) => (
-                <div key={key} className="space-y-4">
-                  <h3 className={`text-[10px] uppercase font-black tracking-[0.3em] px-2 ${
-                    isScrolled ? "text-blue-700" : "text-blue-400"
-                  }`}>
-                    {key}
-                  </h3>
-                  <div className="grid gap-2">
+                <div key={key} className="space-y-2">
+                  <div className="flex items-center justify-between px-3">
+                    <h3 className="text-[12px] uppercase font-medium tracking-[0.06em] text-[#8e8da0]">
+                      {key}
+                    </h3>
+                    <Link
+                      href={getParentHref(key)}
+                      onClick={() => setIsOpen(false)}
+                      className="text-[12px] font-medium text-[#ff4a36] flex items-center gap-1"
+                    >
+                      View all <FiArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                  <div className="grid gap-1">
                     {items.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
                         onClick={() => setIsOpen(false)}
-                        className={`flex items-center gap-4 p-4 rounded-2xl transition-all border border-transparent ${
-                          isScrolled 
-                            ? "hover:bg-blue-50/50 hover:border-blue-100/50 text-slate-800" 
-                            : "hover:bg-white/5 hover:border-white/5 text-gray-200"
-                        }`}
+                        className="flex items-center gap-3 p-3 rounded-[14px] text-[#8e8da0] hover:text-white hover:bg-[#181824]/70 transition-colors"
                       >
-                        <div className={`p-3 rounded-2xl shadow-md ${
-                          isScrolled ? "bg-blue-600 text-white" : "bg-blue-500/20 text-blue-400"
-                        }`}>
+                        <div className="w-8 h-8 rounded-[10px] bg-[#181824] flex items-center justify-center text-white shrink-0">
                           {item.icon}
                         </div>
-                        <span className="text-[0.95rem] font-bold">{item.name}</span>
+                        <span className="text-[14px] font-medium">{item.name}</span>
                       </Link>
                     ))}
-                    <div className="pt-2 px-1">
-                      <Link 
-                        href={getParentHref(key)} 
-                        onClick={() => setIsOpen(false)}
-                        className={`flex items-center justify-between p-4 rounded-2xl text-xs font-black transition-all group ${
-                          isScrolled 
-                            ? "bg-blue-600 text-white shadow-lg shadow-blue-500/20" 
-                            : "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                        }`}
-                      >
-                        Explore All {key}
-                        <FiArrowRight className="group-hover:translate-x-1.5 transition-transform duration-500" />
-                      </Link>
-                    </div>
                   </div>
                 </div>
               ))}
-              
-              <div className={`pt-8 border-t space-y-4 ${isScrolled ? "border-slate-100" : "border-white/5"}`}>
-                <Link 
-                  href="/blogs" 
-                  onClick={() => setIsOpen(false)} 
-                  className={`flex items-center justify-center p-4 rounded-2xl font-black transition-all ${
-                    isScrolled ? "bg-slate-100 text-slate-900 hover:bg-slate-200" : "bg-white/5 text-white hover:bg-white/10"
-                  }`}
-                >
-                  Blog
-                </Link>
-                <Link href="/book-meeting" onClick={() => setIsOpen(false)}>
-                  <button className="w-full py-5 rounded-2xl bg-blue-600 font-black text-white shadow-xl shadow-blue-600/20 active:scale-95 transition-transform">
+
+              <div className="pt-4 border-t border-[#181824] space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <Link
+                    href="/blogs"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center justify-center py-3 rounded-[100px] bg-[#181824] text-[14px] font-medium text-white"
+                  >
+                    Blog
+                  </Link>
+                  <Link
+                    href="/contact"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center justify-center py-3 rounded-[100px] bg-[#181824] text-[14px] font-medium text-white"
+                  >
+                    Contact
+                  </Link>
+                </div>
+                <Link href="/book-meeting" onClick={() => setIsOpen(false)} className="block">
+                  <button className="w-full py-3.5 rounded-[100px] bg-[#ff4a36] text-[15px] font-medium text-white">
                     Book Meeting
                   </button>
                 </Link>

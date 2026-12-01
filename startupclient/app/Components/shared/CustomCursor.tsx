@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
@@ -35,25 +35,25 @@ export default function CustomCursor() {
   }, []);
 
   return (
-    <>
+    <div className="hidden md:block">
       <motion.div
-        className="fixed w-4 h-4 bg-blue-500 rounded-full pointer-events-none z-50 mix-blend-difference"
+        className="fixed w-2.5 h-2.5 bg-[#ff4a36] rounded-full pointer-events-none z-50"
         animate={{
-          x: mousePosition.x - 8,
-          y: mousePosition.y - 8,
-          scale: isHovering ? 1.5 : 1,
+          x: mousePosition.x - 5,
+          y: mousePosition.y - 5,
+          scale: isHovering ? 1.6 : 1,
         }}
         transition={{ type: "spring", stiffness: 500, damping: 28 }}
       />
       <motion.div
-        className="fixed w-8 h-8 border-2 border-blue-400 rounded-full pointer-events-none z-50 mix-blend-difference"
+        className="fixed w-7 h-7 border border-[#f7f7ff]/25 rounded-full pointer-events-none z-50"
         animate={{
-          x: mousePosition.x - 16,
-          y: mousePosition.y - 16,
-          scale: isHovering ? 1.8 : 1,
+          x: mousePosition.x - 14,
+          y: mousePosition.y - 14,
+          scale: isHovering ? 1.5 : 1,
         }}
-        transition={{ type: "spring", stiffness: 150, damping: 15 }}
+        transition={{ type: "spring", stiffness: 180, damping: 18 }}
       />
-    </>
+    </div>
   );
 }

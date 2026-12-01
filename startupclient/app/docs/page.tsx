@@ -15,7 +15,7 @@ export default function Documentation() {
   const docCategories = [
     {
       title: "Getting Started",
-      icon: <FiBook className="w-6 h-6" />,
+      icon: <FiBook className="w-5 h-5" />,
       docs: [
         { name: "Quick Start Guide", pages: 5, updated: "2 days ago" },
         { name: "Installation", pages: 8, updated: "1 week ago" },
@@ -25,7 +25,7 @@ export default function Documentation() {
     },
     {
       title: "API Reference",
-      icon: <FiCode className="w-6 h-6" />,
+      icon: <FiCode className="w-5 h-5" />,
       docs: [
         { name: "REST API", pages: 45, updated: "1 day ago" },
         { name: "GraphQL API", pages: 32, updated: "4 days ago" },
@@ -35,7 +35,7 @@ export default function Documentation() {
     },
     {
       title: "Guides & Tutorials",
-      icon: <FiBook className="w-6 h-6" />,
+      icon: <FiBook className="w-5 h-5" />,
       docs: [
         { name: "Best Practices", pages: 28, updated: "3 days ago" },
         { name: "Performance Optimization", pages: 22, updated: "1 week ago" },
@@ -45,7 +45,7 @@ export default function Documentation() {
     },
     {
       title: "Advanced Topics",
-      icon: <FiCode className="w-6 h-6" />,
+      icon: <FiCode className="w-5 h-5" />,
       docs: [
         {
           name: "Microservices Architecture",
@@ -81,40 +81,40 @@ export default function Documentation() {
   ];
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center max-w-[780px] mx-auto mb-16"
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
-            Documentation
+          <span className="pill-tag inline-block mb-5">Resources</span>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Technical <span className="text-[#ff4a36]">Documentation</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto mb-8">
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45] mb-8">
             Comprehensive technical documentation for all our products and
             services
           </p>
 
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto relative">
-            <FiSearch className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+          <div className="max-w-xl mx-auto relative">
+            <FiSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-[#696f81] w-4 h-4" />
             <input
               type="text"
               placeholder="Search documentation..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-14 pr-6 py-4 bg-white/5 border border-white/10 rounded-full text-white placeholder-gray-400 focus:outline-none focus:border-blue-500/50 transition-all"
+              className="w-full pl-12 pr-5 py-3.5 bg-[#26253b] rounded-[100px] text-white text-[14px] placeholder-[#696f81] focus:outline-none focus:ring-1 focus:ring-[#ff4a36]"
             />
           </div>
         </motion.div>
 
         {/* Stats */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
+          transition={{ delay: 0.1 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
         >
           {[
             { label: "Total Pages", value: "500+" },
@@ -124,37 +124,40 @@ export default function Documentation() {
           ].map((stat, index) => (
             <div
               key={index}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center"
+              className="bg-[#26253b] rounded-[20px] p-6 text-center"
             >
-              <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text mb-2">
+              <div className="font-accent-numeral text-[48px] text-white mb-1">
                 {stat.value}
               </div>
-              <div className="text-gray-400 text-sm">{stat.label}</div>
+              <div className="text-[#8e8da0] text-[13px]">{stat.label}</div>
             </div>
           ))}
         </motion.div>
 
         {/* Popular Docs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-white mb-8">Most Popular</h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <h2 className="font-display text-[30px] font-semibold text-white mb-6">
+            Most Popular
+          </h2>
+          <div className="grid md:grid-cols-3 gap-5">
             {popularDocs.map((doc, index) => (
-              <div
-                key={index}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300 group"
-              >
-                <h3 className="text-xl font-bold text-white mb-2">
+              <div key={index} className="bg-[#26253b] rounded-[20px] p-7">
+                <h3 className="font-display text-[20px] font-semibold text-white mb-2">
                   {doc.title}
                 </h3>
-                <p className="text-gray-400 mb-4">{doc.description}</p>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-400">{doc.views} views</span>
-                  <span className="text-yellow-400">★ {doc.rating}</span>
+                <p className="text-[#8e8da0] text-[14px] mb-5 leading-[1.45]">
+                  {doc.description}
+                </p>
+                <div className="flex items-center justify-between text-[13px]">
+                  <span className="text-[#696f81]">{doc.views} views</span>
+                  <span className="text-[#ff4a36] font-medium">
+                    ★ {doc.rating}
+                  </span>
                 </div>
               </div>
             ))}
@@ -162,43 +165,51 @@ export default function Documentation() {
         </motion.div>
 
         {/* Documentation Categories */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-5">
           {docCategories.map((category, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-all duration-300"
+              transition={{ delay: index * 0.08 }}
+              className="bg-[#26253b] rounded-[20px] p-8"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400">
+                <div className="w-11 h-11 bg-[#181824] rounded-[12px] flex items-center justify-center text-[#ff4a36]">
                   {category.icon}
                 </div>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="font-display text-[22px] font-semibold text-white">
                   {category.title}
                 </h2>
               </div>
 
-              <div className="space-y-3">
-                {category.docs.map((doc, docIndex) => (
-                  <div
-                    key={docIndex}
-                    className="flex items-center justify-between p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-all duration-300 group/doc cursor-pointer"
-                  >
-                    <div className="flex-1">
-                      <h3 className="text-white font-semibold mb-1 group-hover/doc:text-blue-400 transition-colors">
-                        {doc.name}
-                      </h3>
-                      <div className="flex items-center gap-4 text-xs text-gray-400">
-                        <span>{doc.pages} pages</span>
-                        <span>Updated {doc.updated}</span>
+              <div className="space-y-2.5">
+                {category.docs
+                  .filter((d) =>
+                    !searchQuery
+                      ? true
+                      : d.name
+                          .toLowerCase()
+                          .includes(searchQuery.toLowerCase())
+                  )
+                  .map((doc, docIndex) => (
+                    <div
+                      key={docIndex}
+                      className="flex items-center justify-between p-4 bg-[#181824] rounded-[14px] hover:bg-[#1e1e2e] transition-colors group/doc cursor-pointer"
+                    >
+                      <div className="flex-1">
+                        <h3 className="text-white text-[15px] font-medium mb-1 group-hover/doc:text-[#ff4a36] transition-colors">
+                          {doc.name}
+                        </h3>
+                        <div className="flex items-center gap-4 text-[12px] text-[#696f81]">
+                          <span>{doc.pages} pages</span>
+                          <span>Updated {doc.updated}</span>
+                        </div>
                       </div>
+                      <FiExternalLink className="text-[#8e8da0] group-hover/doc:text-[#ff4a36] transition-colors" />
                     </div>
-                    <FiExternalLink className="text-gray-400 group-hover/doc:text-blue-400 transition-colors" />
-                  </div>
-                ))}
+                  ))}
               </div>
             </motion.div>
           ))}
@@ -206,22 +217,20 @@ export default function Documentation() {
 
         {/* Download Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm border border-white/10 rounded-3xl p-12 text-center"
+          className="mt-16 bg-[#26253b] rounded-[20px] p-12 text-center"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="font-display text-[32px] font-semibold text-white mb-4">
             Download Complete Documentation
           </h2>
-          <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
+          <p className="text-[#8e8da0] text-[16px] mb-8 max-w-2xl mx-auto">
             Get offline access to all our documentation in PDF format
           </p>
-          <button className="px-8 py-4 bg-blue-600 hover:bg-blue-700 rounded-full font-semibold text-white transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)]">
-            <span className="flex items-center gap-2">
-              <FiDownload />
-              Download PDF (25 MB)
-            </span>
+          <button type="button" className="btn-coral inline-flex items-center gap-2">
+            <FiDownload />
+            <span>Download PDF (25 MB)</span>
           </button>
         </motion.div>
       </div>

@@ -6,7 +6,7 @@ import API_URL from "@/app/api/url";
 
 type Service = {
   title?: string;
-  name?: string; // some backends use `name`
+  name?: string;
   desc?: string;
   description?: string;
   icon?: string;
@@ -14,7 +14,6 @@ type Service = {
   color?: string;
 };
 
-// normalize MongoDB extended JSON
 function normalizeBSON(value: any): any {
   if (value === null || typeof value !== "object") return value;
   const keys = Object.keys(value);
@@ -46,12 +45,10 @@ export default function Services() {
         const data = await res.json().catch(() => null);
         let body = data && data.success && data.data ? data.data : data;
         if (!body) {
-          // backend returned nothing useful
           setServices([]);
           return;
         }
         if (!Array.isArray(body)) {
-          // sometimes an object is returned; attempt to find array property or wrap
           if (Array.isArray(body.services)) body = body.services;
           else body = [body];
         }
@@ -69,31 +66,34 @@ export default function Services() {
   const items = services ?? [];
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
+    <section className="bg-[#181824] py-20">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-7xl mx-auto px-6"
+        className="max-w-[1200px] mx-auto px-6"
       >
-        {/* Section Title */}
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
+        <div className="text-center max-w-[740px] mx-auto mb-14">
+          <span className="pill-tag inline-block mb-4">Capabilities</span>
+          <h2 className="font-display text-[40px] md:text-[56px] font-semibold leading-[1.05] tracking-[-0.02em] text-white mb-4">
             Our Services
           </h2>
-          <h3 className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-[16px] md:text-[18px] text-[#8e8da0] leading-[1.4] tracking-[-0.02em]">
             Comprehensive solutions designed to accelerate your digital
             transformation journey.
-          </h3>
+          </p>
         </div>
-        {/* Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
+
+        <div className="grid md:grid-cols-3 gap-4">
           {loading ? (
-            <p className="text-center text-gray-400 col-span-3 py-12">
-              Loading services...
-            </p>
+            [1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-56 rounded-[20px] bg-[#26253b] animate-pulse"
+              />
+            ))
           ) : items.length === 0 ? (
-            <p className="text-center text-gray-400 col-span-3 py-12">
+            <p className="text-center text-[#8e8da0] col-span-3 py-12">
               No services available.
             </p>
           ) : (
@@ -101,31 +101,22 @@ export default function Services() {
               const title = service.title || service.name || "Service";
               const desc = service.desc || service.description || "";
               const icon = service.icon || "⚙️";
-              const color =
-                service.bg || service.color || "from-indigo-500 to-purple-500";
               return (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
+                  transition={{ delay: index * 0.06 }}
+                  className="rounded-[20px] bg-[#26253b] p-7 transition-transform duration-300 hover:-translate-y-1 group"
                 >
-                  {/* Icon */}
-                  <div
-                    className={`w-20 h-20 mx-auto mb-6 bg-gradient-to-r ${color} rounded-2xl flex items-center justify-center text-4xl group-hover:scale-110 transition-transform`}
-                  >
+                  <div className="w-12 h-12 mb-6 rounded-[14px] bg-[#181824] flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
                     {icon}
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl font-bold text-white text-center mb-2">
+                  <h3 className="font-display text-[22px] font-semibold text-white tracking-[-0.02em] mb-2">
                     {title}
                   </h3>
-
-                  {/* Description */}
-                  <p className="text-gray-400 text-center leading-relaxed">
+                  <p className="text-[15px] text-[#8e8da0] leading-[1.45] tracking-[-0.01em]">
                     {desc}
                   </p>
                 </motion.div>

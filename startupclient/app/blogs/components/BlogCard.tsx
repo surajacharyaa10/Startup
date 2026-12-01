@@ -19,38 +19,40 @@ export interface Blog {
 
 export default function BlogCard({ blog }: { blog: Blog }) {
   return (
-    <div className="bg-zinc-900 border border-zinc-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition flex flex-col h-full">
-      <div className="h-52 overflow-hidden">
+    <div className="bg-[#26253b] rounded-[20px] overflow-hidden transition-transform duration-300 hover:-translate-y-1 flex flex-col h-full group">
+      <div className="h-52 overflow-hidden bg-[#000000]">
         <img
           src={blog.image}
           alt={blog.title}
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-6 flex flex-col flex-grow">
         <div className="flex items-center gap-2 mb-3">
           {blog.category && (
-            <span className="text-xs font-medium px-2 py-1 bg-blue-500/10 text-blue-400 rounded-full">
+            <span className="text-[12px] font-medium px-3 py-1 bg-[#181824] text-[#8e8da0] rounded-[100px]">
               {blog.category}
             </span>
           )}
           {blog.readTime && (
-            <span className="text-xs text-zinc-500">• {blog.readTime}</span>
+            <span className="text-[12px] text-[#696f81]">• {blog.readTime}</span>
           )}
         </div>
 
-        <h2 className="text-xl font-semibold text-white mb-2 line-clamp-2">
+        <h2 className="font-display text-[21px] font-semibold text-white mb-2 line-clamp-2 tracking-[-0.02em] leading-[1.2]">
           {blog.title}
         </h2>
 
-        <p className="text-zinc-400 line-clamp-3 mb-4 flex-grow">
+        <p className="text-[#8e8da0] text-[15px] leading-[1.45] line-clamp-3 mb-5 flex-grow">
           {blog.content}
         </p>
 
-        <div className="mt-auto pt-4 border-t border-zinc-800 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm text-zinc-500">
-            <span>{blog.author || "Admin"}</span>
+        <div className="mt-auto pt-4 border-t border-[#181824] flex items-center justify-between">
+          <div className="flex items-center gap-2 text-[12px] text-[#696f81]">
+            <span className="text-[#8e8da0] font-medium">
+              {blog.author || "Admin"}
+            </span>
             {blog.createdAt && (
               <>
                 <span>•</span>
@@ -66,9 +68,10 @@ export default function BlogCard({ blog }: { blog: Blog }) {
                 : `/blogs/${blog.slug}`
             }
             target={blog.type === "link" ? "_blank" : undefined}
-            className="text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
+            className="text-white hover:text-[#ff4a36] text-[13px] font-medium flex items-center gap-1.5 transition-colors"
           >
-            Read More <FiArrowRight />
+            <span>Read More</span>
+            <FiArrowRight className="w-3.5 h-3.5 text-[#ff4a36]" />
           </Link>
         </div>
       </div>

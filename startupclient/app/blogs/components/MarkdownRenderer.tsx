@@ -24,19 +24,20 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
   const code = Array.isArray(children) ? children.join("") : String(children);
 
   return !inline ? (
-    <div className="relative group my-6 rounded-lg overflow-hidden border border-zinc-700">
-      <div className="flex items-center justify-between px-4 py-2 bg-zinc-800 border-b border-zinc-700">
-        <span className="text-xs text-zinc-400 font-mono">
+    <div className="relative group my-6 rounded-[20px] overflow-hidden bg-[#000000]">
+      <div className="flex items-center justify-between px-5 py-3 bg-[#181824] border-b border-[#26253b]">
+        <span className="text-[12px] text-[#8e8da0] font-mono">
           {match ? match[1].toUpperCase() : "TEXT"}
         </span>
         <button
+          type="button"
           onClick={handleCopy}
-          className="flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 text-[12px] text-[#8e8da0] hover:text-white transition-colors"
         >
           {copied ? (
             <>
-              <FiCheck className="text-green-400" />
-              <span className="text-green-400">Copied!</span>
+              <FiCheck className="text-[#ff4a36]" />
+              <span className="text-white">Copied</span>
             </>
           ) : (
             <>
@@ -54,7 +55,7 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
         customStyle={{
           margin: 0,
           borderRadius: 0,
-          background: "#18181b",
+          background: "#000000",
           padding: "1.5rem",
         }}
         {...props}
@@ -66,7 +67,7 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
     <code
       className={`${
         className || ""
-      } bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-pink-400`}
+      } bg-[#181824] px-2 py-0.5 rounded-[6px] text-[13px] text-[#ff4a36]`}
       {...props}
     >
       {children}
@@ -76,65 +77,65 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
 
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   return (
-    <div className="prose prose-invert max-w-none prose-headings:text-white prose-a:text-blue-400 prose-strong:text-white prose-code:text-pink-400">
+    <div className="prose prose-invert max-w-none prose-headings:text-white prose-a:text-[#ff4a36] prose-strong:text-white">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           code: CodeBlock,
           h1: ({ node, ...props }) => (
             <h1
-              className="text-3xl font-bold mt-8 mb-4 text-white"
+              className="font-display text-[32px] font-semibold mt-8 mb-4 text-white tracking-[-0.02em]"
               {...props}
             />
           ),
           h2: ({ node, ...props }) => (
             <h2
-              className="text-2xl font-bold mt-8 mb-4 text-white border-b border-zinc-800 pb-2"
+              className="font-display text-[24px] font-semibold mt-8 mb-4 text-white border-b border-[#181824] pb-2 tracking-[-0.02em]"
               {...props}
             />
           ),
           h3: ({ node, ...props }) => (
-            <h3 className="text-xl font-bold mt-6 mb-3 text-white" {...props} />
+            <h3
+              className="font-display text-[20px] font-semibold mt-6 mb-3 text-white tracking-[-0.02em]"
+              {...props}
+            />
           ),
           p: ({ node, ...props }) => (
-            <p className="text-zinc-300 leading-relaxed mb-4" {...props} />
+            <p className="text-[#c4c4c8] text-[16px] leading-[1.6] mb-4" {...props} />
           ),
           ul: ({ node, ...props }) => (
             <ul
-              className="list-disc list-inside mb-4 text-zinc-300 space-y-1"
+              className="list-disc list-inside mb-4 text-[#c4c4c8] space-y-1.5"
               {...props}
             />
           ),
           ol: ({ node, ...props }) => (
             <ol
-              className="list-decimal list-inside mb-4 text-zinc-300 space-y-1"
+              className="list-decimal list-inside mb-4 text-[#c4c4c8] space-y-1.5"
               {...props}
             />
           ),
           li: ({ node, ...props }) => <li className="ml-4" {...props} />,
           blockquote: ({ node, ...props }) => (
             <blockquote
-              className="border-l-4 border-blue-500 pl-4 italic text-zinc-400 my-4"
+              className="border-l-2 border-[#ff4a36] pl-4 italic text-[#8e8da0] my-5"
               {...props}
             />
           ),
           table: ({ node, ...props }) => (
-            <div className="overflow-x-auto my-4">
-              <table
-                className="min-w-full table-auto border-collapse border border-zinc-700"
-                {...props}
-              />
+            <div className="overflow-x-auto my-5 rounded-[14px] bg-[#181824]">
+              <table className="min-w-full table-auto border-collapse" {...props} />
             </div>
           ),
           th: ({ node, ...props }) => (
             <th
-              className="px-4 py-2 bg-zinc-800 text-zinc-200 border border-zinc-700 text-left"
+              className="px-4 py-3 bg-[#181824] text-white text-left text-[13px] font-medium border-b border-[#26253b]"
               {...props}
             />
           ),
           td: ({ node, ...props }) => (
             <td
-              className="px-4 py-2 text-zinc-300 border border-zinc-700 align-top"
+              className="px-4 py-3 text-[#8e8da0] text-[14px] border-b border-[#26253b] align-top"
               {...props}
             />
           ),

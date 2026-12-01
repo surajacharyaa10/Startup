@@ -8,7 +8,7 @@ export default function LoadingScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 1600);
 
     return () => clearTimeout(timer);
   }, []);
@@ -19,45 +19,31 @@ export default function LoadingScreen() {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"
+      transition={{ duration: 0.4 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#181824]"
     >
-      <div className="relative">
-        {/* Animated Logo */}
+      <div className="w-56 text-center">
         <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
-          <motion.div
-            animate={{
-              rotate: 360,
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="w-20 h-20 mx-auto mb-6 border-4 border-blue-500 border-t-transparent rounded-full"
-          />
-          <motion.h2
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text"
-          >
-            Eagle Infotech
-          </motion.h2>
-        </motion.div>
-
-        {/* Loading Bar */}
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: "100%" }}
-          transition={{ duration: 1.8, ease: "easeInOut" }}
-          className="mt-8 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
+          className="w-12 h-12 mx-auto mb-5 border-2 border-[#ff4a36] border-t-transparent rounded-full"
         />
+        <motion.h2
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="font-display text-xl font-semibold tracking-[-0.02em] text-white"
+        >
+          Eagle Infotech
+        </motion.h2>
+        <div className="mt-6 h-[2px] w-full bg-[#26253b] rounded-full overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
+            className="h-full bg-[#ff4a36] rounded-full"
+          />
+        </div>
       </div>
     </motion.div>
   );

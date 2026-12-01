@@ -5,14 +5,13 @@ import Stats from "./Components/Stats/page";
 import Testimonials from "./Components/Testimonials/page";
 import FAQ from "./Components/FAQ/page";
 import CTA from "./Components/CTA/page";
-import ParticleBackground from "./Components/shared/ParticleBackground";
 import ScrollProgress from "./Components/shared/ScrollProgress";
 import CustomCursor from "./Components/shared/CustomCursor";
 import Founder from "./Components/Founder/page";
 
 export default function Home() {
   return (
-    <div className="bg-[#0a0a1f] min-h-screen relative">
+    <div className="bg-[#181824] min-h-screen relative">
       <ScrollProgress />
       <CustomCursor />
       <Hero />

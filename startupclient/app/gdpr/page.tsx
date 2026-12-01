@@ -65,66 +65,70 @@ export default function GDPR() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-6">
+    <div className="min-h-screen bg-[#181824] text-[#8e8da0] pt-36 pb-20">
+      <div className="max-w-[900px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <div className="inline-block p-4 bg-blue-500/10 border border-blue-500/20 rounded-2xl mb-6">
-            <FiShield className="w-16 h-16 text-blue-400" />
+          <div className="inline-flex p-4 bg-[#26253b] rounded-[20px] mb-6">
+            <FiShield className="w-10 h-10 text-[#ff4a36]" />
           </div>
-          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text">
-            GDPR Compliance
+          <h1 className="font-display text-[44px] sm:text-[56px] font-semibold mb-4 text-white tracking-[-0.02em]">
+            GDPR <span className="text-[#ff4a36]">Compliance</span>
           </h1>
-          <p className="text-gray-400 text-lg">
+          <p className="text-[#8e8da0] text-[15px]">
             General Data Protection Regulation
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-12 p-6 bg-white/5 border border-white/10 rounded-xl"
+          transition={{ delay: 0.08 }}
+          className="mb-10 p-7 bg-[#26253b] rounded-[20px]"
         >
-          <h2 className="text-2xl font-bold mb-4">Our Commitment to GDPR</h2>
-          <p className="text-gray-300 leading-relaxed mb-4">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
+            Our Commitment to GDPR
+          </h2>
+          <p className="text-[#c4c4c8] text-[15px] leading-[1.6] mb-3">
             Eagle Infotech is committed to protecting your personal data and
             respecting your privacy rights under the General Data Protection
             Regulation (GDPR). We ensure that all personal data is processed
             lawfully, fairly, and transparently.
           </p>
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-[#c4c4c8] text-[15px] leading-[1.6]">
             We collect and process personal data only when we have a legal basis
             to do so, and we take appropriate security measures to protect your
             information.
           </p>
         </motion.div>
 
-        <div className="mb-12">
-          <h2 className="text-3xl font-bold mb-8 text-center">
+        <div className="mb-10">
+          <h2 className="font-display text-[28px] font-semibold text-white mb-6 text-center">
             Your GDPR Rights
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {rights.map((right, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + index * 0.1 }}
-                className="p-6 bg-white/5 border border-white/10 rounded-xl hover:border-blue-500/50 transition-all duration-300"
+                transition={{ delay: 0.1 + index * 0.05 }}
+                className="p-6 bg-[#26253b] rounded-[20px]"
               >
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                    <right.icon className="w-6 h-6 text-blue-400" />
+                  <div className="w-10 h-10 bg-[#181824] rounded-[12px] flex items-center justify-center shrink-0">
+                    <right.icon className="w-5 h-5 text-[#ff4a36]" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white mb-2">
+                    <h3 className="font-display text-[18px] font-semibold text-white mb-1.5">
                       {right.title}
                     </h3>
-                    <p className="text-gray-300 text-sm">{right.description}</p>
+                    <p className="text-[#8e8da0] text-[14px] leading-[1.45]">
+                      {right.description}
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -133,48 +137,52 @@ export default function GDPR() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="p-6 bg-white/5 border border-white/10 rounded-xl mb-12"
+          transition={{ delay: 0.35 }}
+          className="p-7 bg-[#26253b] rounded-[20px] mb-6"
         >
-          <h2 className="text-2xl font-bold mb-4">Data Protection Officer</h2>
-          <p className="text-gray-300 leading-relaxed mb-4">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
+            Data Protection Officer
+          </h2>
+          <p className="text-[#8e8da0] text-[15px] leading-[1.6] mb-3">
             We have appointed a Data Protection Officer (DPO) who is responsible
             for overseeing our data protection strategy and implementation to
             ensure compliance with GDPR requirements.
           </p>
-          <p className="text-gray-300">
+          <p className="text-[#c4c4c8] text-[15px]">
             You can contact our DPO at:{" "}
-            <span className="text-blue-400">{contact?.email || "Loading..."}</span>
+            <span className="text-[#ff4a36] font-medium">
+              {contact?.email || "Loading..."}
+            </span>
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9 }}
-          className="p-6 bg-white/5 border border-white/10 rounded-xl mb-12"
+          transition={{ delay: 0.4 }}
+          className="p-7 bg-[#26253b] rounded-[20px] mb-6"
         >
-          <h2 className="text-2xl font-bold mb-4">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
             How to Exercise Your Rights
           </h2>
-          <p className="text-gray-300 leading-relaxed mb-4">
+          <p className="text-[#8e8da0] text-[15px] leading-[1.6] mb-4">
             To exercise any of your GDPR rights, please submit a request to our
             Data Protection Officer. We will respond to your request within 30
             days.
           </p>
-          <ul className="space-y-2 text-gray-300">
-            <li className="flex items-start gap-2">
-              <span className="text-blue-400">•</span>
+          <ul className="space-y-2 text-[#c4c4c8] text-[15px]">
+            <li className="flex items-start gap-2.5">
+              <span className="text-[#ff4a36]">•</span>
               <span>Verify your identity for security purposes</span>
             </li>
-            <li className="flex items-start gap-2">
-              <span className="text-blue-400">•</span>
+            <li className="flex items-start gap-2.5">
+              <span className="text-[#ff4a36]">•</span>
               <span>Specify which right you wish to exercise</span>
             </li>
-            <li className="flex items-start gap-2">
-              <span className="text-blue-400">•</span>
+            <li className="flex items-start gap-2.5">
+              <span className="text-[#ff4a36]">•</span>
               <span>
                 Provide any relevant details to help us process your request
               </span>
@@ -183,23 +191,24 @@ export default function GDPR() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0 }}
-          className="p-6 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-xl"
+          transition={{ delay: 0.45 }}
+          className="p-7 bg-[#26253b] rounded-[20px]"
         >
-          <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
-          <p className="text-gray-300 mb-4">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
+            Contact Us
+          </h2>
+          <p className="text-[#8e8da0] text-[15px] mb-3">
             If you have any questions about GDPR or how we handle your personal
             data:
           </p>
-          <div className="space-y-2">
-            <p className="text-gray-300">
-              Email:{" "}
-              <span className="text-blue-400">{contact?.email || "Loading..."}</span>
-            </p>
-
-          </div>
+          <p className="text-[#c4c4c8] text-[15px]">
+            Email:{" "}
+            <span className="text-[#ff4a36] font-medium">
+              {contact?.email || "Loading..."}
+            </span>
+          </p>
         </motion.div>
       </div>
     </div>

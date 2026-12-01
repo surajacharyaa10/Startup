@@ -23,7 +23,6 @@ export default function PastEvents() {
   const getImageUrl = (img: string) =>
     img?.startsWith("/uploads") ? `${API_URL}${img}` : img;
 
-  // Convert common video URLs into embeddable URLs
   const getVideoEmbed = (url?: string) => {
     if (!url) return null;
     try {
@@ -48,7 +47,6 @@ export default function PastEvents() {
     }
   };
 
-  // Get YouTube thumbnail
   const getYouTubeThumbnail = (url?: string) => {
     if (!url) return null;
     try {
@@ -113,7 +111,6 @@ export default function PastEvents() {
         }
         setTimeLeft(Math.max(ms - Date.now(), 0));
       };
-
       if (toMillis(target) == null) return;
       update();
       const id = setInterval(update, 1000);
@@ -142,7 +139,6 @@ export default function PastEvents() {
   function EventCard({ event, index }: { event: Event; index: number }) {
     const countdown = useCountdown(event.date);
 
-    // Helper to safely parse various date shapes (string, number, BSON-like)
     const parseToDate = (t: any): Date | null => {
       if (t == null) return null;
       if (typeof t === "number") return new Date(t);
@@ -176,7 +172,6 @@ export default function PastEvents() {
     const isFuture = parsedDate ? parsedDate.getTime() > Date.now() : false;
     const [showVideo, setShowVideo] = useState(false);
 
-    // Prefer videoUrl, then recordingLink
     const videoEmbed = getVideoEmbed(
       (event as any).videoUrl ||
         (event as any).videoEmbed ||
@@ -187,13 +182,13 @@ export default function PastEvents() {
     return (
       <motion.div
         key={event._id}
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ delay: index * 0.1 }}
-        className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 transition-all group"
+        transition={{ delay: index * 0.08 }}
+        className="bg-[#26253b] rounded-[20px] overflow-hidden group"
       >
-        <div className="relative h-40 overflow-hidden bg-gray-800">
+        <div className="relative h-44 overflow-hidden bg-[#000000]">
           {showVideo && videoEmbed ? (
             <div className="w-full h-full">
               {videoEmbed.match(/\.(mp4|webm|ogg)(\?|$)/) ? (
@@ -206,7 +201,6 @@ export default function PastEvents() {
                   src={videoEmbed}
                   title={event.title}
                   frameBorder={0}
-                  // FIX: Added 'fullscreen' and 'web-share' to maximize permissions for audio/video playback
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
                   allowFullScreen
                   className="w-full h-full"
@@ -217,50 +211,55 @@ export default function PastEvents() {
             <img
               src={getImageUrl(event.image)}
               alt={event.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           ) : ytThumbnail ? (
             <img
               src={ytThumbnail}
               alt={event.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform cursor-pointer"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer"
               onClick={() => setShowVideo(true)}
             />
           ) : null}
 
           <div className="absolute top-3 left-3">
-            <span className="px-2 py-1 bg-gray-600 text-white text-xs font-semibold rounded-full">
+            <span className="px-3 py-1 bg-[#181824]/90 text-white text-[12px] font-medium rounded-[100px]">
               {event.category}
             </span>
           </div>
-          <div className="absolute top-3 right-3 text-xs text-white/90 bg-black/40 px-3 py-1 rounded-full">
+          <div className="absolute top-3 right-3 text-[11px] text-[#c4c4c8] bg-[#181824]/85 px-3 py-1 rounded-[100px]">
             {isFuture
               ? `Starts in ${countdown.formatted}`
               : parsedDate
-              ? `Ended ${parsedDate.toLocaleDateString()}`
-              : ""}
+                ? `Ended ${parsedDate.toLocaleDateString()}`
+                : ""}
           </div>
         </div>
 
-        <div className="p-5">
-          <h3 className="text-lg font-bold text-white mb-2">{event.title}</h3>
-          <div className="space-y-1 text-gray-400 text-sm mb-3">
+        <div className="p-6">
+          <h3 className="font-display text-[20px] font-semibold text-white mb-3">
+            {event.title}
+          </h3>
+          <div className="space-y-1.5 text-[#8e8da0] text-[13px] mb-4">
             <div className="flex items-center gap-2">
-              <FiCalendar className="text-blue-400" />{" "}
-              {parsedDate ? parsedDate.toLocaleDateString() : ""}
+              <FiCalendar className="text-[#ff4a36]" />
+              <span>{parsedDate ? parsedDate.toLocaleDateString() : ""}</span>
             </div>
             <div className="flex items-center gap-2">
-              <FiMapPin className="text-blue-400" /> {event.location}
+              <FiMapPin className="text-[#ff4a36]" />
+              <span>{event.location}</span>
             </div>
             <div className="flex items-center gap-2">
-              <FiUsers className="text-blue-400" /> {event.attendees} attended
+              <FiUsers className="text-[#ff4a36]" />
+              <span>{event.attendees} attended</span>
             </div>
           </div>
 
           {!showVideo && videoEmbed && ytThumbnail && (
             <button
+              type="button"
               onClick={() => setShowVideo(true)}
-              className="w-full px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-full font-semibold text-white text-sm flex items-center justify-center gap-2"
+              className="w-full px-4 py-2.5 bg-[#181824] hover:bg-[#ff4a36] rounded-[100px] font-medium text-white text-[13px] flex items-center justify-center gap-2 transition-colors"
             >
               <FiVideo /> Watch Recording
             </button>
@@ -270,35 +269,41 @@ export default function PastEvents() {
     );
   }
 
-  if (loading)
+  if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 pt-32 flex items-center justify-center">
-        <p className="text-white text-xl">Loading...</p>
+      <div className="min-h-screen bg-[#181824] pt-36 pb-20 px-6">
+        <div className="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-5">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-72 rounded-[20px] bg-[#26253b] animate-pulse" />
+          ))}
+        </div>
       </div>
     );
+  }
 
   return (
-    <section className="min-h-screen bg-linear-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center max-w-[780px] mx-auto mb-16"
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-linear-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
-            Past Events
+          <span className="pill-tag inline-block mb-5">Archive</span>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Past <span className="text-[#ff4a36]">Events</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45]">
             Explore our previous events and access recordings.
           </p>
         </motion.div>
 
         {events.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-gray-400 text-lg">No past events yet.</p>
+          <div className="text-center py-20 rounded-[20px] bg-[#26253b]">
+            <p className="text-[#8e8da0] text-[16px]">No past events yet.</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {events.map((event, index) => (
               <EventCard event={event} index={index} key={event._id} />
             ))}

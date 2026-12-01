@@ -1,17 +1,25 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   FiArrowRight,
   FiPlayCircle,
-  FiTrendingUp,
   FiUsers,
   FiActivity,
+  FiCheck,
+  FiMic,
+  FiLayers,
+  FiCode,
+  FiCloud,
+  FiCpu,
+  FiX,
 } from "react-icons/fi";
 import API_URL from "@/app/api/url";
 
 export default function Hero() {
   const [reels, setReels] = useState<any[]>([]);
   const [playReel, setPlayReel] = useState(false);
+  const [activeNav, setActiveNav] = useState("Active Sprints");
 
   useEffect(() => {
     const fetchReels = async () => {
@@ -33,113 +41,229 @@ export default function Hero() {
     }
   };
 
+  const sidebarItems = [
+    { label: "Active Sprints", icon: <FiLayers className="w-4 h-4" /> },
+    { label: "Web & Mobile", icon: <FiCode className="w-4 h-4" /> },
+    { label: "Cloud & DevOps", icon: <FiCloud className="w-4 h-4" /> },
+    { label: "AI Automation", icon: <FiCpu className="w-4 h-4" /> },
+  ];
+
+  const sprintTasks = [
+    { title: "Architecture & Scalable API Delivery", tag: "Engineering", done: true, initials: "EI" },
+    { title: "Product Interface & Design System", tag: "Design", done: true, initials: "UX" },
+    { title: "Automated CI/CD & Cloud Deployment", tag: "DevOps", done: false, initials: "CD" },
+    { title: "Intelligent Workflow & AI Integration", tag: "AI Lab", done: false, initials: "AI" },
+  ];
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-black text-white py-20 md:py-32">
-      {/* Background Gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] bg-blue-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
-        <div className="absolute top-[20%] -right-[10%] w-[60vw] h-[60vw] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow delay-1000"></div>
-        <div className="absolute bottom-[-40%] left-[20%] w-[60vw] h-[60vw] bg-indigo-600/20 rounded-full blur-[140px] mix-blend-screen animate-pulse-slow delay-2000"></div>
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 relative z-10 mt-16">
-        <div className="flex flex-col lg:flex-row items-center gap-8 md:gap-16 lg:gap-24">
-          {/* Left Content */}
-          <div className="flex-1 text-center lg:text-left space-y-6 md:space-y-8 w-full">
-
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold leading-tight tracking-tight px-2 sm:px-0">
-              We Build
-              <br className="hidden sm:block" /> Products <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 animate-gradient-x">
-                That Go
-                <br className="sm:hidden" /> Beyond Expectations
-              </span>
-            </h1> 
-
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed px-4 sm:px-0">
-             Great ideas deserve more than just execution — they deserve thoughtful strategy, smart design, and strong engineering.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start pt-2 sm:pt-4 px-4 sm:px-0">
-              <button className="group relative px-6 sm:px-8 py-3 sm:py-4 bg-blue-600 hover:bg-blue-700 rounded-full font-semibold transition-all duration-300 hover:shadow-[0_0_20px_rgba(37,99,235,0.5)] overflow-hidden text-sm sm:text-base">
-                <a href="/projects/archived">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                  <span className="flex items-center justify-center gap-2">
-                    Start Your Project
-                    <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </a>
-              </button>
-
-              <button
-                onClick={handlePlayReel}
-                className="group px-6 sm:px-8 py-3 sm:py-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-full font-semibold backdrop-blur-sm transition-all duration-300 text-sm sm:text-base"
-              >
-                <span className="flex items-center justify-center gap-2">
-                  <FiPlayCircle className="text-lg sm:text-xl" />
-                  Watch Showreel
-                </span>
-              </button>
-            </div>
-
-            <div className="pt-4 md:pt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-8 text-gray-400 text-xs sm:text-sm font-medium">
-              <div className="flex items-center gap-2">
-                <FiUsers className="text-blue-400 text-base sm:text-lg" />
-                <span>50+ Happy Clients</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <FiActivity className="text-green-400 text-base sm:text-lg" />
-                <span>99.9% Uptime</span>
-              </div>
-            </div>
+    <section className="relative bg-[#181824] pt-36 pb-20 overflow-hidden">
+      <div className="max-w-[1200px] mx-auto px-6">
+        {/* Centered Editorial Hero Headline Block */}
+        <div className="max-w-[820px] mx-auto text-center space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-[100px] bg-[#26253b] px-4 py-1.5 text-[12px] font-medium tracking-[-0.02em] text-[#8e8da0]">
+            <span className="w-2 h-2 rounded-full bg-[#ff4a36]" />
+            <span>Eagle Infotech — Product & Engineering Studio</span>
           </div>
 
-          {/* Right Visual - Glassmorphism Card */}
-          <div className="flex-1 w-full max-w-xl lg:max-w-none perspective-1000 px-4 sm:px-0 mt-8 lg:mt-0">
-            <div className="relative transform transition-transform hover:scale-[1.02] duration-500">
-              {/* Main Card */}
-              <div className="relative z-10 bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
-                {/* Fake Browser Header */}
-                <div className="flex items-center gap-2 mb-4 sm:mb-6 border-b border-white/5 pb-3 sm:pb-4">
-                  <div className="flex gap-1 sm:gap-1.5">
-                    <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-red-500/80"></div>
-                    <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-yellow-500/80"></div>
-                    <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-green-500/80"></div>
-                  </div>
-                  <div className="ml-2 sm:ml-4 h-2 w-24 sm:w-32 bg-white/10 rounded-full"></div>
-                </div>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[82px] font-semibold leading-[0.95] tracking-[-0.02em] text-white">
+            We Build Products
+            <span className="block text-[#ff4a36] mt-2">
+              That Go Beyond Expectations
+            </span>
+          </h1>
 
-                {/* Abstract Content */}
-                <div className="space-y-4 sm:space-y-6">
-                  <div className="flex gap-3 sm:gap-4">
-                    <div className="w-1/3 h-24 sm:h-32 rounded-xl sm:rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                      <FiTrendingUp className="text-2xl sm:text-4xl text-blue-400" />
-                    </div>
-                    <div className="w-2/3 space-y-2 sm:space-y-3">
-                      <div className="h-3 sm:h-4 w-3/4 bg-white/10 rounded animate-pulse"></div>
-                      <div className="h-3 sm:h-4 w-1/2 bg-white/10 rounded animate-pulse delay-75"></div>
-                      <div className="h-16 sm:h-20 w-full bg-white/5 rounded-lg sm:rounded-xl mt-2"></div>
-                    </div>
-                  </div>
+          <p className="text-[16px] sm:text-[18px] text-[#8e8da0] max-w-[600px] mx-auto leading-[1.4] tracking-[-0.02em]">
+            Great ideas deserve more than just execution — they deserve
+            thoughtful strategy, smart design, and strong engineering.
+          </p>
 
-                  <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                    <div className="h-20 sm:h-24 rounded-lg sm:rounded-xl bg-purple-500/10 border border-purple-500/20"></div>
-                    <div className="h-20 sm:h-24 rounded-lg sm:rounded-xl bg-pink-500/10 border border-pink-500/20"></div>
-                    <div className="h-20 sm:h-24 rounded-lg sm:rounded-xl bg-indigo-500/10 border border-indigo-500/20"></div>
-                  </div>
-                </div>
-              </div>
+          {/* Primary Coral CTA + Ghost Secondary */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <Link
+              href="/projects/archived"
+              className="inline-flex items-center justify-center gap-2 rounded-[100px] bg-[#ff4a36] px-7 py-3.5 text-[16px] font-medium tracking-[-0.01em] text-white transition-all hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto"
+            >
+              <span>Start Your Project</span>
+              <FiArrowRight className="w-4 h-4" />
+            </Link>
 
-              {playReel && reels.length > 0 && (
+            <button
+              type="button"
+              onClick={handlePlayReel}
+              className="inline-flex items-center justify-center gap-2 rounded-[100px] bg-[#26253b] hover:bg-[#302f4b] px-7 py-3.5 text-[16px] font-medium tracking-[-0.01em] text-white transition-colors w-full sm:w-auto"
+            >
+              <FiPlayCircle className="w-4 h-4 text-[#8e8da0]" />
+              <span>Watch Showreel</span>
+            </button>
+          </div>
+
+          {/* Desaturated Trust Strip */}
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-8 text-[14px] font-medium text-[#8e8da0] tracking-[-0.01em]">
+            <div className="flex items-center gap-2">
+              <FiUsers className="w-4 h-4 text-[#a3a3a7]" />
+              <span>50+ Happy Clients</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <FiActivity className="w-4 h-4 text-[#a3a3a7]" />
+              <span>99.9% Uptime</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Aubergine Product Frame */}
+        <div className="mt-14 max-w-[1080px] mx-auto">
+          <div className="rounded-[20px] bg-[#000000] p-3 sm:p-4 shadow-[0_10px_15px_rgba(0,0,0,0.25)]">
+            {playReel && reels.length > 0 ? (
+              <div className="relative rounded-[14px] overflow-hidden bg-[#181824]">
+                <button
+                  type="button"
+                  onClick={() => setPlayReel(false)}
+                  aria-label="Close showreel"
+                  className="absolute top-3 right-3 z-20 w-9 h-9 rounded-[100px] bg-[#26253b] text-white flex items-center justify-center hover:bg-[#ff4a36] transition-colors"
+                >
+                  <FiX className="w-4 h-4" />
+                </button>
                 <video
                   src={reels[0].videoUrl}
                   controls
                   autoPlay
-                  className="w-full h-64 sm:h-80 rounded-xl object-cover mt-4"
+                  className="w-full h-[320px] sm:h-[440px] object-cover"
                 />
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                {/* App Sidebar (240px aesthetic) */}
+                <div className="lg:col-span-3 bg-[#181824] rounded-[14px] p-4 flex flex-col justify-between min-h-[260px]">
+                  <div>
+                    <div className="text-[12px] font-medium text-[#696f81] px-3 mb-3 tracking-[-0.01em]">
+                      Workspace
+                    </div>
+                    <div className="space-y-1">
+                      {sidebarItems.map((item) => {
+                        const isActive = activeNav === item.label;
+                        return (
+                          <button
+                            key={item.label}
+                            type="button"
+                            onClick={() => setActiveNav(item.label)}
+                            className={`w-full flex items-center gap-3 px-3 py-2 rounded-[10px] text-[14px] tracking-[-0.01em] transition-colors text-left ${
+                              isActive
+                                ? "text-white bg-[#26253b] border-l-2 border-[#ff4a36]"
+                                : "text-[#8e8da0] hover:text-white"
+                            }`}
+                          >
+                            {item.icon}
+                            <span>{item.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 mt-4 border-t border-[#26253b] flex items-center gap-3 px-2">
+                    <div className="w-7 h-7 rounded-full bg-[#26253b] text-white text-[11px] font-medium flex items-center justify-center">
+                      EI
+                    </div>
+                    <div className="text-[12px] text-[#8e8da0] truncate">
+                      Eagle Delivery OS
+                    </div>
+                  </div>
+                </div>
+
+                {/* Main Content Area (#26253b) */}
+                <div className="lg:col-span-6 bg-[#26253b] rounded-[14px] p-5 sm:p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <span className="text-[12px] text-[#8e8da0] tracking-[-0.01em]">
+                          Delivery Roadmap
+                        </span>
+                        <h2 className="font-display text-[20px] font-semibold text-white tracking-[-0.02em]">
+                          {activeNav}
+                        </h2>
+                      </div>
+                      <span className="rounded-[100px] bg-[#181824] px-3 py-1 text-[12px] font-medium text-[#8e8da0]">
+                        4 Milestones
+                      </span>
+                    </div>
+
+                    <div className="divide-y divide-[#181824]">
+                      {sprintTasks.map((task, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between gap-3 py-3"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
+                                task.done
+                                  ? "bg-[#535676] text-white"
+                                  : "border border-[#696f81]"
+                              }`}
+                            >
+                              {task.done && <FiCheck className="w-2.5 h-2.5" />}
+                            </span>
+                            <span
+                              className={`text-[14px] sm:text-[15px] tracking-[-0.01em] truncate ${
+                                task.done
+                                  ? "line-through text-[#8e8da0]"
+                                  : "text-white"
+                              }`}
+                            >
+                              {task.title}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className="hidden sm:inline-block rounded-[100px] bg-[#181824] px-2.5 py-0.5 text-[11px] font-medium text-[#8e8da0]">
+                              {task.tag}
+                            </span>
+                            <span className="w-5 h-5 rounded-full bg-[#181824] text-[10px] font-medium text-[#8e8da0] flex items-center justify-center">
+                              {task.initials}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* AI Prompt Pill */}
+                  <div className="mt-5 rounded-[100px] bg-[#181824] px-4 py-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-2 h-2 rounded-full bg-[#ff4a36] shrink-0" />
+                      <span className="text-[13px] text-[#8e8da0] truncate tracking-[-0.01em]">
+                        Ask Eagle Studio to scope your next product sprint...
+                      </span>
+                    </div>
+                    <FiMic className="w-4 h-4 text-[#8e8da0] shrink-0" />
+                  </div>
+                </div>
+
+                {/* Right Media / Telemetry Panel */}
+                <div className="lg:col-span-3 bg-[#181824] rounded-[14px] p-5 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[12px] text-[#8e8da0] tracking-[-0.01em]">
+                      Production Status
+                    </span>
+                    <div className="font-accent-numeral text-[52px] text-white mt-2">
+                      99.9%
+                    </div>
+                    <p className="text-[13px] text-[#696f81] mt-1 leading-[1.35]">
+                      Continuous deployment &amp; zero-downtime engineering across client clouds.
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-[#26253b]">
+                    <Link
+                      href="/book-meeting"
+                      className="w-full inline-flex items-center justify-between rounded-[100px] bg-[#26253b] hover:bg-[#302f4b] px-4 py-2.5 text-[13px] font-medium text-white transition-colors"
+                    >
+                      <span>Book Discovery</span>
+                      <FiArrowRight className="w-3.5 h-3.5 text-[#ff4a36]" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

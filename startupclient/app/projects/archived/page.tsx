@@ -10,43 +10,88 @@ export default function ArchivedProjects() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    projectsApi.getProjects("archived").then((data) => {
-      setProducts(data);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+    projectsApi
+      .getProjects("archived")
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
-  const getImageUrl = (img: string) => img?.startsWith('/uploads') ? `${API_URL}${img}` : img;
+  const getImageUrl = (img: string) =>
+    img?.startsWith("/uploads") ? `${API_URL}${img}` : img;
 
-  if (loading) return <div className="min-h-screen bg-gray-900 pt-32 flex items-center justify-center"><p className="text-white text-xl">Loading...</p></div>;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#181824] pt-36 pb-20 px-6">
+        <div className="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-5">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-60 rounded-[20px] bg-[#26253b] animate-pulse" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gray-600/20 text-gray-400 rounded-full mb-6">
-            <FiArchive className="w-5 h-5" /><span className="font-semibold">Archived</span>
+    <section className="min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center max-w-[780px] mx-auto mb-16"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#26253b] text-[#8e8da0] rounded-[100px] text-[12px] font-medium mb-6">
+            <FiArchive className="w-3.5 h-3.5 text-[#ff4a36]" />
+            <span>Archived</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">Archived Projects</h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">Projects that have been deprecated or superseded by newer solutions.</p>
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Archived <span className="text-[#ff4a36]">Projects</span>
+          </h1>
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45]">
+            Projects that have been deprecated or superseded by newer solutions.
+          </p>
         </motion.div>
 
         {products.length === 0 ? (
-          <div className="text-center py-20"><p className="text-gray-400 text-lg">No archived projects.</p></div>
+          <div className="text-center py-20 rounded-[20px] bg-[#26253b]">
+            <p className="text-[#8e8da0] text-[16px]">No archived projects.</p>
+          </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {products.map((product, index) => (
-              <motion.div key={product._id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden opacity-75 hover:opacity-100 transition-all">
-                <div className="relative h-32 overflow-hidden bg-gray-800 grayscale">
-                  {product.image && <img src={getImageUrl(product.image)} alt={product.name} className="w-full h-full object-cover" />}
+              <motion.div
+                key={product._id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="bg-[#26253b] rounded-[20px] overflow-hidden opacity-85 hover:opacity-100 transition-opacity"
+              >
+                <div className="relative h-36 overflow-hidden bg-[#000000] grayscale">
+                  {product.image && (
+                    <img
+                      src={getImageUrl(product.image)}
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
-                <div className="p-4">
-                  <h3 className="text-lg font-bold text-white mb-1">{product.name}</h3>
-                  <p className="text-gray-500 text-sm mb-2">{product.tagline}</p>
-                  <div className="flex items-center gap-3 text-xs text-gray-500">
-                    <span className="flex items-center gap-1"><FiUsers /> {product.contributors}</span>
-                    <span className="flex items-center gap-1"><FiGitBranch /> {product.stars}</span>
+                <div className="p-6">
+                  <h3 className="font-display text-[20px] font-semibold text-white mb-1 tracking-[-0.02em]">
+                    {product.name}
+                  </h3>
+                  <p className="text-[#8e8da0] text-[14px] mb-4">
+                    {product.tagline}
+                  </p>
+                  <div className="flex items-center gap-4 text-[13px] text-[#696f81]">
+                    <span className="flex items-center gap-1.5">
+                      <FiUsers /> {product.contributors}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <FiGitBranch /> {product.stars}
+                    </span>
                   </div>
                 </div>
               </motion.div>

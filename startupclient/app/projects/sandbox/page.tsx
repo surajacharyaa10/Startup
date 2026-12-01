@@ -22,82 +22,87 @@ export default function SandboxProjects() {
   const getImageUrl = (img: string) =>
     img?.startsWith("/uploads") ? `${API_URL}${img}` : img;
 
-  if (loading)
+  if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 pt-32 flex items-center justify-center">
-        <p className="text-white text-xl">Loading...</p>
+      <div className="min-h-screen bg-[#181824] pt-36 pb-20 px-6">
+        <div className="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-5">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-72 rounded-[20px] bg-[#26253b] animate-pulse" />
+          ))}
+        </div>
       </div>
     );
+  }
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="min-h-screen bg-[#181824] pt-36 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center max-w-[780px] mx-auto mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600/20 text-orange-400 rounded-full mb-6">
-            <FiBox className="w-5 h-5" />
-            <span className="font-semibold">Experimental</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#26253b] text-[#8e8da0] rounded-[100px] text-[12px] font-medium mb-6">
+            <FiBox className="w-3.5 h-3.5 text-[#ff4a36]" />
+            <span>Experimental</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text mb-6">
-            Sandbox Projects
+          <h1 className="font-display text-[44px] sm:text-[64px] lg:text-[74px] font-semibold leading-[0.98] tracking-[-0.02em] text-white mb-5">
+            Sandbox <span className="text-[#ff4a36]">Projects</span>
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">
+          <p className="text-[#8e8da0] text-[16px] md:text-[18px] leading-[1.45]">
             Early-stage projects exploring new ideas and technologies.
           </p>
         </motion.div>
 
         {products.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-gray-400 text-lg">No sandbox projects yet.</p>
+          <div className="text-center py-20 rounded-[20px] bg-[#26253b]">
+            <p className="text-[#8e8da0] text-[16px]">No sandbox projects yet.</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {products.map((product, index) => (
               <motion.div
                 key={product._id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-all duration-300 group"
+                transition={{ delay: index * 0.08 }}
+                className="bg-[#26253b] rounded-[20px] overflow-hidden group transition-transform duration-300 hover:-translate-y-1"
               >
-                <div className="relative h-40 overflow-hidden bg-gray-800">
+                <div className="relative h-44 overflow-hidden bg-[#000000]">
                   {product.image && (
                     <img
                       src={getImageUrl(product.image)}
                       alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   )}
                 </div>
-                <div className="p-5">
-                  <h3 className="text-xl font-bold text-white mb-1">
+                <div className="p-6">
+                  <h3 className="font-display text-[22px] font-semibold text-white mb-1 tracking-[-0.02em]">
                     {product.name}
                   </h3>
-                  <p className="text-blue-400 text-sm mb-2">
+                  <p className="text-[#ff4a36] text-[13px] font-medium mb-3">
                     {product.tagline}
                   </p>
-                  <p className="text-gray-400 text-sm mb-4 line-clamp-2">
+                  <p className="text-[#8e8da0] text-[14px] mb-4 line-clamp-2 leading-[1.45]">
                     {product.description}
                   </p>
-                  <div className="flex items-center gap-4 text-sm text-gray-400 mb-4">
-                    <span className="flex items-center gap-1">
-                      <FiUsers className="text-blue-400" />{" "}
+                  <div className="flex items-center gap-4 text-[13px] text-[#8e8da0] mb-4">
+                    <span className="flex items-center gap-1.5">
+                      <FiUsers className="text-[#a3a3a7]" />
                       {product.contributors}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <FiGitBranch className="text-yellow-400" />{" "}
+                    <span className="flex items-center gap-1.5">
+                      <FiGitBranch className="text-[#a3a3a7]" />
                       {product.stars}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1 mb-4">
+                  <div className="flex flex-wrap gap-2">
                     {product.techStack.slice(0, 3).map((t, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 bg-blue-600/20 text-blue-400 text-xs rounded"
+                        className="px-3 py-1 bg-[#181824] text-[#8e8da0] text-[12px] rounded-[100px]"
                       >
                         {t}
                       </span>

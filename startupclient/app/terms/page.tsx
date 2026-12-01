@@ -59,91 +59,94 @@ export default function TermsOfService() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-6">
-        {/* Header */}
+    <div className="min-h-screen bg-[#181824] text-[#8e8da0] pt-36 pb-20">
+      <div className="max-w-[900px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text">
-            Terms of Service
+          <span className="pill-tag inline-block mb-5">Legal</span>
+          <h1 className="font-display text-[44px] sm:text-[56px] font-semibold mb-4 text-white tracking-[-0.02em]">
+            Terms of <span className="text-[#ff4a36]">Service</span>
           </h1>
-          <p className="text-gray-400 text-lg">
+          <p className="text-[#8e8da0] text-[15px]">
             Last updated: {new Date().toLocaleDateString()}
           </p>
         </motion.div>
 
-        {/* Introduction */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-12 p-6 bg-white/5 border border-white/10 rounded-xl"
+          transition={{ delay: 0.08 }}
+          className="mb-8 p-7 bg-[#26253b] rounded-[20px]"
         >
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-[#c4c4c8] text-[15px] leading-[1.6]">
             Welcome to Eagle Infotech. These Terms of Service govern your use of
             our website and services. By using our services, you agree to these
             terms. Please read them carefully.
           </p>
         </motion.div>
 
-        {/* Main Sections */}
-        <div className="space-y-8 mb-12">
+        <div className="space-y-5 mb-8">
           {sections.map((section, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + index * 0.1 }}
-              className="p-6 bg-white/5 border border-white/10 rounded-xl hover:border-blue-500/50 transition-all duration-300"
+              transition={{ delay: 0.1 + index * 0.06 }}
+              className="p-7 bg-[#26253b] rounded-[20px]"
             >
-              <div className="flex items-start gap-4 mb-4">
-                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                  <section.icon className="w-6 h-6 text-blue-400" />
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-11 h-11 bg-[#181824] rounded-[12px] flex items-center justify-center shrink-0">
+                  <section.icon className="w-5 h-5 text-[#ff4a36]" />
                 </div>
-                <h2 className="text-2xl font-bold text-white mt-2">
+                <h2 className="font-display text-[22px] font-semibold text-white">
                   {section.title}
                 </h2>
               </div>
-              <p className="text-gray-300 leading-relaxed ml-16">
+              <p className="text-[#8e8da0] text-[15px] leading-[1.6] ml-15">
                 {section.content}
               </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Restrictions */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="mb-12 p-6 bg-red-500/5 border border-red-500/20 rounded-xl"
+          transition={{ delay: 0.35 }}
+          className="mb-8 p-7 bg-[#26253b] rounded-[20px]"
         >
-          <h2 className="text-2xl font-bold mb-4 text-red-400">Restrictions</h2>
-          <p className="text-gray-300 mb-4">
+          <h2 className="font-display text-[22px] font-semibold mb-3 text-[#ff4a36]">
+            Restrictions
+          </h2>
+          <p className="text-[#c4c4c8] text-[15px] mb-4">
             You are specifically restricted from all of the following:
           </p>
           <ul className="space-y-2">
             {restrictions.map((item, i) => (
-              <li key={i} className="text-gray-300 flex items-start gap-2">
-                <span className="text-red-400 mt-1">✗</span>
+              <li
+                key={i}
+                className="text-[#8e8da0] text-[15px] flex items-start gap-2.5"
+              >
+                <span className="text-[#ff4a36] mt-0.5">✗</span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </motion.div>
 
-        {/* Governing Law */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-          className="p-6 bg-white/5 border border-white/10 rounded-xl"
+          transition={{ delay: 0.4 }}
+          className="p-7 bg-[#26253b] rounded-[20px]"
         >
-          <h2 className="text-2xl font-bold mb-4">Governing Law</h2>
-          <p className="text-gray-300 leading-relaxed">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
+            Governing Law
+          </h2>
+          <p className="text-[#8e8da0] text-[15px] leading-[1.6]">
             These terms and conditions are governed by and construed in
             accordance with the laws of the jurisdiction in which Eagle Infotech
             operates, and you irrevocably submit to the exclusive jurisdiction
@@ -151,19 +154,22 @@ export default function TermsOfService() {
           </p>
         </motion.div>
 
-        {/* Contact */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="mt-12 p-6 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-xl"
+          transition={{ delay: 0.45 }}
+          className="mt-8 p-7 bg-[#26253b] rounded-[20px]"
         >
-          <h2 className="text-2xl font-bold mb-4">Questions?</h2>
-          <p className="text-gray-300">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
+            Questions?
+          </h2>
+          <p className="text-[#8e8da0] text-[15px]">
             If you have any questions about these Terms of Service, please
             contact us at:
           </p>
-          <p className="text-blue-400 mt-2">{contact?.email || "Loading..."}</p>
+          <p className="text-[#ff4a36] text-[15px] font-medium mt-2">
+            {contact?.email || "Loading..."}
+          </p>
         </motion.div>
       </div>
     </div>

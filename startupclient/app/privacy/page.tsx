@@ -65,30 +65,29 @@ export default function PrivacyPolicy() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-6">
-        {/* Header */}
+    <div className="min-h-screen bg-[#181824] text-[#8e8da0] pt-36 pb-20">
+      <div className="max-w-[900px] mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text">
-            Privacy Policy
+          <span className="pill-tag inline-block mb-5">Legal</span>
+          <h1 className="font-display text-[44px] sm:text-[56px] font-semibold mb-4 text-white tracking-[-0.02em]">
+            Privacy <span className="text-[#ff4a36]">Policy</span>
           </h1>
-          <p className="text-gray-400 text-lg">
+          <p className="text-[#8e8da0] text-[15px]">
             Last updated: {new Date().toLocaleDateString()}
           </p>
         </motion.div>
 
-        {/* Introduction */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-12 p-6 bg-white/5 border border-white/10 rounded-xl"
+          transition={{ delay: 0.08 }}
+          className="mb-8 p-7 bg-[#26253b] rounded-[20px]"
         >
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-[#c4c4c8] text-[15px] leading-[1.6]">
             At Eagle Infotech, we take your privacy seriously. This Privacy
             Policy explains how we collect, use, disclose, and safeguard your
             information when you visit our website or use our services. Please
@@ -97,28 +96,30 @@ export default function PrivacyPolicy() {
           </p>
         </motion.div>
 
-        {/* Sections */}
-        <div className="space-y-8">
+        <div className="space-y-5">
           {sections.map((section, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + index * 0.1 }}
-              className="p-6 bg-white/5 border border-white/10 rounded-xl hover:border-blue-500/50 transition-all duration-300"
+              transition={{ delay: 0.1 + index * 0.06 }}
+              className="p-7 bg-[#26253b] rounded-[20px]"
             >
-              <div className="flex items-start gap-4 mb-4">
-                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                  <section.icon className="w-6 h-6 text-blue-400" />
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-11 h-11 bg-[#181824] rounded-[12px] flex items-center justify-center shrink-0">
+                  <section.icon className="w-5 h-5 text-[#ff4a36]" />
                 </div>
-                <h2 className="text-2xl font-bold text-white mt-2">
+                <h2 className="font-display text-[22px] font-semibold text-white">
                   {section.title}
                 </h2>
               </div>
-              <ul className="space-y-2 ml-16">
+              <ul className="space-y-2 ml-15">
                 {section.content.map((item, i) => (
-                  <li key={i} className="text-gray-300 flex items-start gap-2">
-                    <span className="text-blue-400 mt-1">•</span>
+                  <li
+                    key={i}
+                    className="text-[#8e8da0] text-[15px] flex items-start gap-2.5"
+                  >
+                    <span className="text-[#ff4a36] mt-0.5">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -127,19 +128,22 @@ export default function PrivacyPolicy() {
           ))}
         </div>
 
-        {/* Contact */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="mt-12 p-6 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-xl"
+          transition={{ delay: 0.4 }}
+          className="mt-8 p-7 bg-[#26253b] rounded-[20px]"
         >
-          <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
-          <p className="text-gray-300">
+          <h2 className="font-display text-[22px] font-semibold text-white mb-3">
+            Contact Us
+          </h2>
+          <p className="text-[#8e8da0] text-[15px]">
             If you have any questions about this Privacy Policy, please contact
             us at:
           </p>
-          <p className="text-blue-400 mt-2">{contact?.email || "Loading..."}</p>
+          <p className="text-[#ff4a36] text-[15px] font-medium mt-2">
+            {contact?.email || "Loading..."}
+          </p>
         </motion.div>
       </div>
     </div>

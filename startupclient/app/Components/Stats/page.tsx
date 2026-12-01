@@ -11,7 +11,6 @@ interface StatsType {
   Support: string;
 }
 
-// BSON/extended-JSON normalizer used by the stats endpoint
 function normalizeBSON(value: any): any {
   if (value === null || typeof value !== "object") return value;
   const keys = Object.keys(value);
@@ -41,17 +40,17 @@ function AnimatedCounter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { duration: 3000 });
+  const springValue = useSpring(motionValue, { duration: 2400 });
   const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
     if (typeof value === "number" && isInView) motionValue.set(value);
     else if (typeof value === "string" && ref.current)
       ref.current.textContent = value;
-  }, [value, isInView]);
+  }, [value, isInView, motionValue]);
 
   useEffect(() => {
-    springValue.on("change", (latest) => {
+    return springValue.on("change", (latest) => {
       if (ref.current && typeof value === "number") {
         ref.current.textContent = Math.floor(latest).toLocaleString() + suffix;
       }
@@ -63,13 +62,13 @@ function AnimatedCounter({
 
 export default function Stats() {
   const [stats, setStats] = useState<StatsType | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
         const res = await fetch(`${API_URL}/stats`);
         const data = await res.json();
-        // backend may return either { success, data } or the raw object or an array.
         if (data) {
           let statsObj = data && data.success && data.data ? data.data : data;
           if (Array.isArray(statsObj) && statsObj.length > 0)
@@ -83,18 +82,33 @@ export default function Stats() {
               typeof statsObj.Support !== "undefined")
           ) {
             setStats(normalizeBSON(statsObj) as StatsType);
-          } else {
-            console.warn("/stats returned unexpected shape:", data);
           }
         }
       } catch (err) {
         console.error(err);
+      } finally {
+        setLoaded(true);
       }
     };
     fetchStats();
   }, []);
 
-  if (!stats) return <p className="text-center py-32">Loading stats...</p>;
+  if (!loaded) {
+    return (
+      <section className="py-12 bg-[#181824]">
+        <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-2 md:grid-cols-5 gap-4">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <div
+              key={n}
+              className="h-28 rounded-[20px] bg-[#26253b] animate-pulse"
+            />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (!stats) return null;
 
   const displayStats = [
     { value: stats.ProjectComplete, suffix: "+", label: "Projects Completed" },
@@ -109,22 +123,27 @@ export default function Stats() {
   ];
 
   return (
-    <section className="py-20 bg-gray-900 text-white">
-      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
-        {displayStats.map((stat, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: idx * 0.1 }}
-          >
-            <div className="text-4xl md:text-5xl font-bold mb-2">
-              <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-            </div>
-            <p className="text-gray-400">{stat.label}</p>
-          </motion.div>
-        ))}
+    <section className="py-12 bg-[#181824]">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {displayStats.map((stat, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.06 }}
+              className="rounded-[20px] bg-[#26253b] p-6 text-center"
+            >
+              <div className="font-accent-numeral text-[52px] md:text-[60px] text-white mb-2">
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+              </div>
+              <p className="text-[13px] font-medium text-[#8e8da0] tracking-[-0.01em]">
+                {stat.label}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
