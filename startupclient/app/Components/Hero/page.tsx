@@ -61,7 +61,7 @@ export default function Hero() {
         {/* Centered Editorial Hero Headline Block */}
         <div className="max-w-[820px] mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 rounded-[100px] bg-[#26253b] px-4 py-1.5 text-[12px] font-medium tracking-[-0.02em] text-[#8e8da0]">
-            <span className="w-2 h-2 rounded-full bg-[#ff4a36]" />
+            
             <span>Eagle Infotech — Product & Engineering Studio</span>
           </div>
 
@@ -229,7 +229,6 @@ export default function Hero() {
                   {/* AI Prompt Pill */}
                   <div className="mt-5 rounded-[100px] bg-[#181824] px-4 py-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-2 h-2 rounded-full bg-[#ff4a36] shrink-0" />
                       <span className="text-[13px] text-[#8e8da0] truncate tracking-[-0.01em]">
                         Ask Eagle Studio to scope your next product sprint...
                       </span>
